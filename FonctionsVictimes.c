@@ -29,7 +29,7 @@ Liste1* insertionVictime(Victime* v, int n) { //A voir en fonction du sujet
 	return v;
 }
 
-Victime* freeVictime(Victime* v){ 
+Victime* libererVictime(Victime* v){ 
 	/*Fonction qui permet de supprimer    un entier    dans une liste chainée qui contient une liste chainée et de récupérer sa valeur*/
 	if (v == NULL) {
 		printf("Liste vide, impossible de supprimer (freeVictime)\n");
