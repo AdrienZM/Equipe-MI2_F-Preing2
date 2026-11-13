@@ -25,7 +25,6 @@ Liste1* insertionVictime(Victime* v, int n) { //A voir en fonction du sujet
 		while (t->next != NULL)
 			t = t->next;
 		t->next = nouveau;
-		nouveau->back = t;
 	}
 	return v;
 }
