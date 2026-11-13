@@ -1,19 +1,20 @@
 #ifndef STRUCTURE_H
 #define STRUCTURE_H
 
-typedef struct l1 {
+typedef struct vict {
 	int nb; // changer quand on aura le sujet
-	struct l1 *next, *back;
+	struct vict *next;
 } Victime;
 
-typedef struct l2 {
-	Liste1 L; // changer quand on aura le sujet
-	struct l2 *next, *back;
+typedef struct vehi {
+	Victime victimes; // changer quand on aura le sujet
+	struct vehi *next;
 } Vehicule;
 
 typedef struct arbre {
-	Liste2 liste; // changer quand on aura le sujet
+	Vehicule vehicules; // changer quand on aura le sujet
 	int eq;
+	char cle[20];
 	struct arbre *g, *d;
 } AVL;
 
