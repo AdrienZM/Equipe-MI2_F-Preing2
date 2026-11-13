@@ -3,29 +3,28 @@
 
 #include "Structure.h"
 
-// Fonctions Liste 1
+// Fonctions Victime
 
-Liste1* creerListe1(int n);
-Liste1* insertionListe1(Liste1* liste, int n);
-Liste1* supprimerListe1(Liste1* liste, int n, int* val);
+Victime* creerVictime(int n);// à changer (type n)
+Victime* insertionVictime(Victime* v, int n); // à changer (type n)
+Victime* libererVictime(Victime* v);
 
 // Fonctions Liste 2
 
-Liste2* creerListe2(int n);
-Liste2* insertionListe2(Liste2* liste, int n);
-Liste2* supprimerListe2(Liste2* liste, int n, int* val);
+Vehicule* creerVehicule(int n);// à changer (type n)
+Vehicule* insertionListe2(Vehicule* liste, int n);// à changer (type n)
+Vehicule* libererVehicule(Vehicule* liste);
 
 // Fonctions AVL
 
-AVL* creerAVL(int n);
+AVL* creerAVL(int n);// à changer (type n)
 AVL* rotationG(AVL* a);
 AVL* rotationD(AVL* a);
-AVL* DoubleRotationG(AVL* a);
-AVL* DoubleRotationD(AVL* a);
+AVL* doubleRotationG(AVL* a);
+AVL* doubleRotationD(AVL* a);
 AVL* equilibrage(AVL* a);
-AVL* insertionAVL(AVL* a, int n, int* h);
-AVL* suppMinAVL(AVL* a, int* h, int* p);
-AVL* suppAVL(AVL* a, int n, int* h);
+AVL* insertionAVL(AVL* a, int n, int* h);// à changer (type n)
+AVL* libererAVL(AVL* a);
 
 
 void affichage(AVL* a);
