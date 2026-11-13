@@ -15,7 +15,7 @@ Victime* creerVictime(int n) { //A voir en fonction du sujet
 	return v;
 }
 
-Liste1* insertionVictime(Victime* v, int n) { //A voir en fonction du sujet
+Victime* insertionVictime(Victime* v, int n) { //A voir en fonction du sujet
 	/*Fonction qui permet d'insérer    un entier    dans une liste chainée qui contient une liste chainée*/
 
 	if (v == NULL) 
