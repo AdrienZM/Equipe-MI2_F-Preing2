@@ -9,7 +9,7 @@ Victime* creerVictime(int n);// à changer (type n)
 Victime* insertionVictime(Victime* v, int n); // à changer (type n)
 Victime* libererVictime(Victime* v);
 
-// Fonctions Liste 2
+// Fonctions Vehicule
 
 Vehicule* creerVehicule(int n);// à changer (type n)
 Vehicule* insertionListe2(Vehicule* liste, int n);// à changer (type n)
