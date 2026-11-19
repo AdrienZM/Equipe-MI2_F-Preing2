@@ -3,14 +3,16 @@
 #include <string.h>
 #include "Fonctions.h"
 
-AVL* creerAVL(int n) { //A voir en fonction du sujet
-	//Fonction qui permet la création d'un AVL contenant dans ses noeuds, une liste chainée contenant une autre liste chainée
+AVL* creerAVL(Stats n) { 
+	/*Fonction qui permet la création d'un AVL contenant dans ses noeuds, une liste chainée de véhicule contenant une liste chainée de victimes*/
 	AVL* a = malloc(sizeof(AVL));
 	if (a == NULL) {
 		printf("Malloc corrompu creerAVL\n");
 		exit(99);
 	}
-	a->liste = creerVehicule(n); //A voir en fonction du sujet
+	a.annee = n.annee;
+	a->cle = n.id_collision;
+	a->liste = creerVehicule(n); 
 	a->g = NULL;
 	a->d = NULL;
 	return a;
@@ -81,20 +83,21 @@ AVL* equilibrage(AVL* a) {
     return a;
 }
 
-AVL* insertionAVL(AVL* a, int n, int* h) { //A voir en fonction du sujet (type de n)
-	/*Fonction qui permet d'insérer ??? dans un AVL et rééquilibre l'arbre*/
+AVL* insertionAVL(AVL* a, Stats n, int* h) {
+	/*Fonction qui permet d'insérer une victime dans un AVL et rééquilibre l'arbre si besoin*/
 	if (a == NULL){
 		*h = 1; 
 		return creerAVL(n);
 	}
-	else if (n < a->nb){ //A voir en fonction du sujet
+	else if (n.annee < a->annee || n.id_collision < a->id_collision)
 		a->fg = insertionAVL(a->fg, n, h);
 		*h = -*h;
 	}
-	else if (n > a->nb) //A voir en fonction du sujet
+	else if (n.annee > a->annee || n.id_collision > a->id_collision) 
 		a->fd = insertionAVL(a->fd, n, h);
 	else {
 		*h = 0; 
+		a->vehicules = insertionVehicule(a->vehicules, n);
 		return a;
 	}
 	if (*h != 0){
@@ -126,11 +129,49 @@ void affichage(AVL* a) {
 	if (a != NULL) {
 		Vehicule* tmp = a->vehicules;
 		Victime* t = tmp->victimes;
+		int i = 1, j = 1;
 		while (tmp != NULL) {
+			j = 1;
 			while (t != NULL) {
-				printf("%d ", t->nb);// à changer selon le sujet
+				printf("Victime %d : \n", j)
+				switch (t->type) {
+					case 1 : 
+						printf("	Conducteur | ");
+						break;
+					case 2 : 
+						printf("	Passager | ");
+						break;
+					case 3 : 
+						printf("	Piéton | ");
+						break;
+				}
+				switch (t->genre) {
+					case 1 : 
+						printf("Homme | ");
+						break;
+					case 2 : 
+						printf("Femme | ");
+						break;
+				}
+				switch (t->severite) {
+					case 1 : 
+						printf("Indemne | ");
+						break;
+					case 2 : 
+						printf("Mort | ");
+						break;
+					case 3 : 
+						printf("Blessé léger | ");
+						break;
+					case 4 : 
+						printf("Blessé grave | ");
+						break;
+				}
+				printf("Age : %d", t->age);
 				t = t->next;
+				j++;
 			}
+			i++;
 			printf("\n");
 			tmp = tmp->next;
 		}
