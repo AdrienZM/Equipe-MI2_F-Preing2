@@ -1,6 +1,3 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 #include "Fonctions.h"
 
 AVL* creerAVL(Stats n) { 
@@ -10,9 +7,9 @@ AVL* creerAVL(Stats n) {
 		printf("Malloc corrompu creerAVL\n");
 		exit(99);
 	}
-	a.annee = n.annee;
-	a->cle = n.id_collision;
-	a->liste = creerVehicule(n); 
+	a->annee = n.annee;
+	a->id_collision = n.id_collision;
+	a->vehicules = creerVehicule(n); 
 	a->g = NULL;
 	a->d = NULL;
 	return a;
@@ -25,9 +22,9 @@ AVL* rotationG(AVL* a) {
 	AVL* pivot;
 	int eq_a, eq_p;
 	
-	pivot = a->fd;
-	a->fd = pivot->fg;
-	pivot->fg = a;
+	pivot = a->d;
+	a->d = pivot->g;
+	pivot->g = a;
 	eq_a = a->eq;
 	eq_p = pivot->eq;
 	a->eq = eq_a - fmax(eq_p, 0) - 1;
@@ -42,9 +39,9 @@ AVL* rotationD(AVL* a) {
 	AVL* pivot;
 	int eq_a, eq_p;
 	
-	pivot = a->fg;
-	a->fg = pivot->fd;
-	pivot->fd = a;
+	pivot = a->g;
+	a->g = pivot->d;
+	pivot->d = a;
 	eq_a = a->eq;
 	eq_p = pivot->eq;
 	a->eq = eq_a - fmin(eq_p, 0) + 1;
@@ -54,13 +51,13 @@ AVL* rotationD(AVL* a) {
 
 AVL* doubleRotationG(AVL* a) {
 	/*Fonction qui permet d'effectuer une double rotation à gauche sur un AVL*/
-	a->fd = rotationD(a->fd);
+	a->d = rotationD(a->d);
 	return rotationG(a);
 }
 
 AVL* doubleRotationD(AVL* a) {
 	/*Fonction qui permet d'effectuer une double rotation à droite sur un AVL*/
-	a->fg = rotationG(a->fg);
+	a->g = rotationG(a->g);
 	return rotationD(a);
 }
 
@@ -69,16 +66,16 @@ AVL* equilibrage(AVL* a) {
     if (a == NULL)
         return NULL;
     if (a->eq == 2) {
-        if (a->fd->eq >= 0) 
+        if (a->d->eq >= 0) 
             a = rotationG(a);
         else 
-            a = DoubleRotationG(a);
+            a = doubleRotationG(a);
     }
     else if (a->eq == -2) {
-        if (a->fg->eq <= 0) 
+        if (a->g->eq <= 0) 
             a = rotationD(a);
         else 
-            a = DoubleRotationD(a);
+            a = doubleRotationD(a);
     }
     return a;
 }
@@ -89,12 +86,12 @@ AVL* insertionAVL(AVL* a, Stats n, int* h) {
 		*h = 1; 
 		return creerAVL(n);
 	}
-	else if (n.annee < a->annee || n.id_collision < a->id_collision)
-		a->fg = insertionAVL(a->fg, n, h);
+	else if (n.annee < a->annee || (n.annee == a->annee && n.id_collision < a->id_collision)){
+		a->g = insertionAVL(a->g, n, h);
 		*h = -*h;
 	}
-	else if (n.annee > a->annee || n.id_collision > a->id_collision) 
-		a->fd = insertionAVL(a->fd, n, h);
+	else if (n.annee > a->annee || (n.annee == a->annee && n.id_collision > a->id_collision)) 
+		a->d = insertionAVL(a->d, n, h);
 	else {
 		*h = 0; 
 		a->vehicules = insertionVehicule(a->vehicules, n);
@@ -117,32 +114,45 @@ AVL* libererAVL(AVL* a) {
 		return a;
 	a->g = libererAVL(a->g);
 	a->d = libererAVL(a->d);
-	AVL* t = a;
-	while (t->vehicules != NULL)
-		t->vehicules = libererVehicule(t->vehicules);
+	a->vehicules = libererVehicule(a->vehicules);
 	free(a);
-	return a;
+	return NULL;
 }
 
-void affichage(AVL* a) {
+void affichage(AVL* a, int annee_saisie, int id_saisie) {
 	/*Fonction qui permet d'afficher un AVL contenant des listes chainées qui contiennent des listes chainées*/
-	if (a != NULL) {
+	
+	if (a == NULL) {
+	    printf("L'accident %d de l'année %d n'existe pas\n", id_saisie, annee_saisie);
+	    return;
+	}
+	
+	else if (annee_saisie < a->annee || (annee_saisie == a->annee && id_saisie < a->id_collision)) 
+	    affichage(a->g, annee_saisie, id_saisie);
+	
+	else if (annee_saisie > a->annee || (annee_saisie == a->annee && id_saisie > a->id_collision)) 
+	    affichage(a->d, annee_saisie, id_saisie);
+	
+	else {
 		Vehicule* tmp = a->vehicules;
 		Victime* t = tmp->victimes;
 		int i = 1, j = 1;
+		printf("=== Collision %d (Annee %d) ===\n", a->id_collision, a->annee);
 		while (tmp != NULL) {
 			j = 1;
+			t = tmp->victimes;
+			printf("Véhicule %d : \n", i);
 			while (t != NULL) {
-				printf("Victime %d : \n", j)
+				printf("    Victime %d : \n", j);
 				switch (t->type) {
 					case 1 : 
-						printf("	Conducteur | ");
+						printf("        Conducteur | ");
 						break;
 					case 2 : 
-						printf("	Passager | ");
+						printf("    	Passager | ");
 						break;
 					case 3 : 
-						printf("	Piéton | ");
+						printf("    	Piéton | ");
 						break;
 				}
 				switch (t->genre) {
@@ -153,7 +163,7 @@ void affichage(AVL* a) {
 						printf("Femme | ");
 						break;
 				}
-				switch (t->severite) {
+				switch (t->gravite) {
 					case 1 : 
 						printf("Indemne | ");
 						break;
@@ -167,7 +177,7 @@ void affichage(AVL* a) {
 						printf("Blessé grave | ");
 						break;
 				}
-				printf("Age : %d", t->age);
+				printf("Age : %d\n", t->age);
 				t = t->next;
 				j++;
 			}
@@ -175,7 +185,5 @@ void affichage(AVL* a) {
 			printf("\n");
 			tmp = tmp->next;
 		}
-		affichage(a->g);
-		affichage(a->d);
 	}
 }
