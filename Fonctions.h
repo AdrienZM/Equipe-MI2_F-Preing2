@@ -1,7 +1,7 @@
 #ifndef FONCTIONS_H
 #define FONCTIONS_H
 
-#include "Structure.h"
+#include "Structures.h"
 
 // Fonctions Victime
 
