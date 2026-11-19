@@ -2,6 +2,10 @@
 #define FONCTIONS_H
 
 #include "Structures.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
 
 // Fonctions Victime
 
@@ -27,7 +31,7 @@ AVL* insertionAVL(AVL* a, Stats n, int* h);
 AVL* libererAVL(AVL* a);
 
 
-void affichage(AVL* a);
+void affichage(AVL* a, int annee_saisie, int id_saisie);
 
 // Fonction Commun
 
