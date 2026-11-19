@@ -1,7 +1,10 @@
 Adrien : 
 - Structure : Victime, Vehicule, AVL (13/11) ; Stats (19/11)
-- Fonctions : fichier fonction pour victimes, véhicules et AVL;
-- fichier fonctions.h
+- Fonctions : 
+    - création fichier FonctionsVictimes (13/11), FonctionsVéhicules (13/11) et FonctionsAVL (13/11) ; finalisation des fichiers FonctionsVictimes (19/11) et FonctionsVehicules (19/11)
+    - Fonctions AVL : creerAVL (finalisation le 19/11), rotation gauche / droite et double rotation (13/11), equilibrage (13/11) et libererAVL (13/11)
+- fichier fonctions.h (13/11)
+
 
 Benjamin :
 -Creation du fichier Fontion Commun
