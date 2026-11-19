@@ -19,7 +19,7 @@ typedef struct arbre {
 } AVL;
 
 typedef struct {
-	int annee, id_vehicule, location, type, severite, genre, annee_naissance, but_trajet, id_collision;
+	int annee, id_collision, id_vehicule, localisation, type, gravite, genre, annee_naissance, but_trajet;
 } Stats;
 
 #endif
