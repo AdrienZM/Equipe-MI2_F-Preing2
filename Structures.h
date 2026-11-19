@@ -14,14 +14,12 @@ typedef struct vehi {
 
 typedef struct arbre {
 	Vehicule vehicules;
-	int eq;
-	char cle[14]; //4 pour année et 9 pour id accident (jusqu'à 999 999 999)
+	int eq, annee, id_collision;
 	struct arbre *g, *d;
 } AVL;
 
 typedef struct {
-	int id_vehicule, location, type, severite, genre, annee_naissance, but_trajet;
-	char *annee, *id_collision;
+	int annee, id_vehicule, location, type, severite, genre, annee_naissance, but_trajet, id_collision;
 } Stats;
 
 #endif
