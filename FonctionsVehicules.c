@@ -3,29 +3,39 @@
 #include <string.h>
 #include "Fonctions.h"
 
-Vehicule* creerVehicule(int n) { //A voir en fonction du sujet
-	/*Fonction qui permet la création d'une liste chainée qui contient une liste chainée*/
+Vehicule* creerVehicule(Stats n) {
+	/*Fonction qui permet la création d'une liste de véhicules qui contient une liste chainée de victimes*/
 	
 	Vehicule* liste = malloc(sizeof(Vehicule));
 	if (liste == NULL) {
 		printf("Malloc corrompu creerVehicule\n");
 		exit(99);
 	}
-	liste->L = creerVictime(n); //A voir en fonction du sujet
+	liste->id_collision = n.id_collision;
+	liste->id_vehicule = n.id_vehicule;
+	liste->victimes = creerVictime(n);
 	liste->next = NULL;
 	return liste;
 }
 
-Vehicule* insertionVehicule(Vehicule* liste, int n) { //type de n en fonction du sujet
-	/*Fonction qui permet d'insérer    un entier    dans une liste chainée qui contient une liste chainée*/
+Vehicule* insertionVehicule(Vehicule* liste, Stats n) { 
+	/*Fonction qui permet d'insérer un véhicule dans une liste chainée de véhicules*/
 	
 	if (liste == NULL) 
-		liste = creerVehicule(n); //A voir en fonction du sujet
+		liste = creerVehicule(n); 
 	else {
-		Vehicule* t = liste, *nouveau = creerVehicule(n); //A voir en fonction du sujet
-		while (t->next != NULL)
+		Vehicule* t = liste;
+		while (t->next != NULL && t->next->id_vehicule < n.id_vehicule)
 			t = t->next;
-		t->next = nouveau;
+		if (t->next == NULL) 
+			t->next = creerVehicule(n);
+		else if (t->next->id_vehicule > n.id_vehicule) {
+			Vehicule *tmp = creerVehicule(n);
+			tmp->next = t->next;
+			t->next = tmp;
+		}
+		else
+			t->next->victimes = insertionVictime(t->next->victimes, n);
 	}
 	return liste;
 }
