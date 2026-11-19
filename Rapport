@@ -5,7 +5,9 @@ Adrien :
     - Fonctions Vehicules : création creerVehicule, insertionVehicule et libererVehicule (13/11) ; finalisation des fonctions + correction bugs (19/11) + correction du cas liste chainée = 1 véhicule
     - Fonctions AVL : rotation gauche / droite et double rotations, equilibrage et libererAVL (13/11) ; correction bug dans creerAVL + harmonisation des notations (a->fg ----> a->g) + correction de la recherche d'un accident dans insertionAVL 
         + finalisation de la fonction affichage + correction définition dans Fonctions.h (19/11)
-- fichier Fonctions.h, FonctionsVictimes, FonctionsVéhicules et FonctionsAVL (13/11) + correction de bug (19/11)
+- fichier : 
+    - création de Fonctions.h, FonctionsVictimes, FonctionsVéhicules et FonctionsAVL (13/11) + correction de bug (19/11)
+    - création de Programme_Crash_Data (19/11)
 
 
 Benjamin :
