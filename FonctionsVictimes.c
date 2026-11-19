@@ -3,25 +3,29 @@
 #include <string.h>
 #include "Fonctions.h"
 
-Victime* creerVictime(int n) { //A voir en fonction du sujet
-	//Fonction qui permet la création d'une liste chainée contenant des entiers
+Victime* creerVictime(Stats n) {
+	//Fonction qui permet la création d'une liste chainée contenant les infrmtions d'une victime (age, type, genre et sévérité)
 	Victime* v = malloc(sizeof(Victime));
 	if (v == NULL) {
 		printf("Malloc corrompu creerVictime\n");
 		exit(99);
 	}
-	v->nb = n; //A voir en fonction du sujet
+	int num = atoi(n.annee); //transforme char* en int
+	v->age = num - n.annee_naissance;
+	v->type = n.type;
+	v->genre = n.genre;
+	v->severite = n.severite;
 	v->next = NULL;
 	return v;
 }
 
-Victime* insertionVictime(Victime* v, int n) { //A voir en fonction du sujet
-	/*Fonction qui permet d'insérer    un entier    dans une liste chainée qui contient une liste chainée*/
+Victime* insertionVictime(Victime* v, Stats n) { 
+	/*Fonction qui permet d'insérer une victime à la fin d'une liste chainée*/
 
 	if (v == NULL) 
-		v = creerVictime(n); //A voir en fonction du sujet
+		v = creerVictime(n);
 	else {
-		Victime* t = v, *nouveau = creerVictime(n); //A voir en fonction du sujet
+		Victime* t = v, *nouveau = creerVictime(n); 
 		while (t->next != NULL)
 			t = t->next;
 		t->next = nouveau;
@@ -30,7 +34,7 @@ Victime* insertionVictime(Victime* v, int n) { //A voir en fonction du sujet
 }
 
 Victime* libererVictime(Victime* v){ 
-	/*Fonction qui permet de supprimer    un entier    dans une liste chainée qui contient une liste chainée et de récupérer sa valeur*/
+	/*Fonction qui permet de supprimer une victime dans une liste chainée*/
 	if (v == NULL) {
 		printf("Liste vide, impossible de supprimer (freeVictime)\n");
 		return liste;
