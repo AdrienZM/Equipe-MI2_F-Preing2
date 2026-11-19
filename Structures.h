@@ -2,7 +2,7 @@
 #define STRUCTURE_H
 
 typedef struct vict {
-	int type, severite, genre, age;
+	int type, gravite, genre, age;
 	struct vict *next;
 } Victime;
 
