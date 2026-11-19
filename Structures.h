@@ -7,13 +7,13 @@ typedef struct vict {
 } Victime;
 
 typedef struct vehi {
-	Victime victimes; 
+	Victime *victimes; 
 	int id_vehicule, but_trajet;
 	struct vehi *next;
 } Vehicule;
 
 typedef struct arbre {
-	Vehicule vehicules;
+	Vehicule *vehicules;
 	int eq, annee, id_collision;
 	struct arbre *g, *d;
 } AVL;
