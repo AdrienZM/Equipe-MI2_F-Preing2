@@ -13,7 +13,7 @@ Victime* creerVictime(Stats n) {
 	v->age = n.annee - n.annee_naissance;
 	v->type = n.type;
 	v->genre = n.genre;
-	v->severite = n.severite;
+	v->gravite = n.gravite;
 	v->next = NULL;
 	return v;
 }
