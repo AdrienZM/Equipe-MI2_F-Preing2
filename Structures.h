@@ -2,24 +2,25 @@
 #define STRUCTURE_H
 
 typedef struct vict {
-	int nb; // changer quand on aura le sujet
+	int type, severite, genre, age;
 	struct vict *next;
 } Victime;
 
 typedef struct vehi {
-	Victime victimes; // changer quand on aura le sujet
+	Victime victimes; 
+	int id_vehicule, but_trajet;
 	struct vehi *next;
 } Vehicule;
 
 typedef struct arbre {
-	Vehicule vehicules; // changer quand on aura le sujet
+	Vehicule vehicules;
 	int eq;
-	char cle[20];
+	char cle[14]; //4 pour année et 9 pour id accident (jusqu'à 999 999 999)
 	struct arbre *g, *d;
 } AVL;
 
-typedef struct stat {
-	int id_vehicule, location, type_victime, severite, genre, annee_naissance, but_trajet;
+typedef struct {
+	int id_vehicule, location, type, severite, genre, annee_naissance, but_trajet;
 	char *annee, *id_collision;
 } Stats;
 
