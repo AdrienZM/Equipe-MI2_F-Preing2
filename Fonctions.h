@@ -29,4 +29,8 @@ AVL* libererAVL(AVL* a);
 
 void affichage(AVL* a);
 
+// Fonction Commun
+
+void videBuffer();
+
 #endif
