@@ -1,6 +1,3 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 #include "Fonctions.h"
 
 Vehicule* creerVehicule(Stats n) {
@@ -11,7 +8,7 @@ Vehicule* creerVehicule(Stats n) {
 		printf("Malloc corrompu creerVehicule\n");
 		exit(99);
 	}
-	liste->id_collision = n.id_collision;
+	liste->but_trajet = n.but_trajet;
 	liste->id_vehicule = n.id_vehicule;
 	liste->victimes = creerVictime(n);
 	liste->next = NULL;
@@ -23,6 +20,15 @@ Vehicule* insertionVehicule(Vehicule* liste, Stats n) {
 	
 	if (liste == NULL) 
 		liste = creerVehicule(n); 
+	else if (n.id_vehicule < liste->id_vehicule) {
+		Vehicule* nouveau = creerVehicule(n);
+		nouveau->next = liste;
+		return nouveau;
+	}
+	else if (n.id_vehicule == liste->id_vehicule) {
+		liste->victimes = insertionVictime(liste->victimes, n);
+		return liste;
+	}
 	else {
 		Vehicule* t = liste;
 		while (t->next != NULL && t->next->id_vehicule < n.id_vehicule)
@@ -42,15 +48,11 @@ Vehicule* insertionVehicule(Vehicule* liste, Stats n) {
 
 Vehicule* libererVehicule(Vehicule* liste) { 
 	/*Fonction qui permet de libérer un véhicule et ses victimes*/
-
-	if (liste == NULL) {
-		printf("Liste vide, impossible de supprimer (freeVehicule)\n");
-		return liste;
+	while (liste != NULL) {
+	    Vehicule* t = liste->next;
+	    t->victimes = libererVictime(t->victimes);
+	    liste = liste->next;
+	    free(t);
 	}
-	Vehicule* t = liste;
-	while (t->victimes != NULL) 
-		t->victimes = libererVictime(t->victimes);
-	liste = liste->next;
-	free(t);
-	return liste;
+	return NULL;
 }
