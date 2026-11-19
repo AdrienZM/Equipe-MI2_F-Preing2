@@ -10,8 +10,7 @@ Victime* creerVictime(Stats n) {
 		printf("Malloc corrompu creerVictime\n");
 		exit(99);
 	}
-	int num = atoi(n.annee); //transforme char* en int
-	v->age = num - n.annee_naissance;
+	v->age = n.annee - n.annee_naissance;
 	v->type = n.type;
 	v->genre = n.genre;
 	v->severite = n.severite;
