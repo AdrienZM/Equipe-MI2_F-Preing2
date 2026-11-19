@@ -18,4 +18,9 @@ typedef struct arbre {
 	struct arbre *g, *d;
 } AVL;
 
+typedef struct stat {
+	int id_vehicule, location, type_victime, severite, genre, annee_naissance, but_trajet;
+	char *annee, *id_collision;
+} Stats;
+
 #endif
