@@ -1,1 +1,123 @@
 #include "Fonctions.h"
+
+int choixAnnee(){
+	int nb=0;
+	int secu=0;
+	int verif=0;
+	for(int j=0; j<3; j++){
+		for(int i=0; i<41; i++){
+			if(j==0){
+				if(i==0)
+					printf("\n┏");
+				else if(i==40)
+					printf("┓\n");
+				else if(i%2==1)
+					printf("━━━━");
+				else if(i%2==0)
+					printf("┳");
+			}
+			else if(j==2){
+				if(i==0)
+					printf("\n┗");
+				else if(i==40)
+					printf("┛\n");
+				else if(i%2==1)
+					printf("━━━━");
+				else if(i%2==0)
+					printf("┻");
+			}
+			else if(j==1){
+				if(i%2==0)
+					printf("┃");
+				else
+					printf("%d", 2005+(i/2));
+			}
+			
+		}
+	}
+	printf("\n Entrez l'année dont vous souhaitez consulter les statistiques : ");
+	do{
+		verif=scanf("%d", &nb);
+		videBuffer();
+		if(nb>=5 && nb<=24)
+			nb += 2000;
+		if(verif!=1|| (nb>=2024 || nb<=2005)){
+			secu=1;	//problème
+			printf("\n Une erreur c'est produite, vérifiez bien que la valeur entrée est une année comprise entre 2005 et 2024 inclu.\n Veulliez recommencer : ");
+		}
+		else
+			secu=0;
+	}while(secu==1);
+	return nb;
+	
+}
+
+char menuTab(){
+	char var;
+	int secu=0;
+	int verif=0;
+	printf("Souhaitez vous consulter les statistiques d'une année ? \n oui(o)/nan(n) : ");
+	do{
+		verif=scanf(" %c", &var);
+		videBuffer();
+		if(var>='A' && var<='Z')
+			var+='a'-'A';
+		if(verif!=1||(var!= 'o' && var!= 'n')){
+			secu=1;	//problème
+			printf("\n Une erreur c'est produite, vérifiez que vous avez bien rentré o ou n.\n Veulliez recommencer : ");
+		}
+		else
+			secu=0;
+	}while(secu==1);
+	return var;		
+}
+
+
+
+void afficheTabStats(int tab[20][5], int an){
+	printf("\n En %d, il y a eu %d accident(s), qui ont tué %d personne(s), %d ont été blessé gravement, %d légerment, et %d sont indemne.\n\n", an, tab[an][0], tab[an][2],tab[an][3], tab[an][4], tab[an][1]);
+
+}
+
+int executer_annee_data(char *nom_fichier){
+	int tab[20][5];
+	 // Ouvrir le fichier CSV
+    FILE *fichier = fopen(nom_fichier, "r");
+
+    if (fichier == NULL) {
+        printf("Erreur ouverture fichier");
+        exit(1);
+    }
+
+
+    char ligne[512];
+
+    // Ignorer la première ligne (en-têtes)
+    fgets(ligne, sizeof(ligne), fichier);
+	
+
+	
+	//Initialiser le tableau à 0
+	for(int i=0; i<20; i++){
+		for(int j=0; j<5; j++){
+			tab[i][j]=0;
+		}
+	}
+	
+	Stats lecture;
+	
+	while(fscanf(fichier, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &lecture.annee, &lecture.id_collision, &lecture.id_vehicule, &lecture.localisation, &lecture.type, &lecture.gravite, &lecture.genre, &lecture.annee_naissance, &lecture.but_trajet)==9){
+	
+		if(tab[lecture.annee-2005][0]<lecture.id_collision)
+			tab[lecture.annee-2005][0]= lecture.id_collision;
+		tab[lecture.annee-2005][lecture.gravite]++;
+	}
+
+	int an=0;
+	do{
+		an = choixAnnee();
+		afficheTabStats(tab, an-2005);
+	}while(menuTab()=='o');
+
+	return 1;
+}
