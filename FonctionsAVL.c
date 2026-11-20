@@ -119,7 +119,7 @@ AVL* libererAVL(AVL* a) {
 	return NULL;
 }
 
-void affichage(AVL* a, int annee_saisie, int id_saisie) {
+void affichageAVL(AVL* a, int annee_saisie, int id_saisie) {
 	/*Fonction qui permet d'afficher un AVL contenant des listes chainées qui contiennent des listes chainées*/
 	
 	if (a == NULL) {
@@ -128,10 +128,10 @@ void affichage(AVL* a, int annee_saisie, int id_saisie) {
 	}
 	
 	else if (annee_saisie < a->annee || (annee_saisie == a->annee && id_saisie < a->id_collision)) 
-	    affichage(a->g, annee_saisie, id_saisie);
+	    affichageAVL(a->g, annee_saisie, id_saisie);
 	
 	else if (annee_saisie > a->annee || (annee_saisie == a->annee && id_saisie > a->id_collision)) 
-	    affichage(a->d, annee_saisie, id_saisie);
+	    affichageAVL(a->d, annee_saisie, id_saisie);
 	
 	else {
 		Vehicule* tmp = a->vehicules;
@@ -141,7 +141,34 @@ void affichage(AVL* a, int annee_saisie, int id_saisie) {
 		while (tmp != NULL) {
 			j = 1;
 			t = tmp->victimes;
-			printf("Véhicule %d : \n", i);
+			printf("Véhicule %d :\n But du trajet : ", i);
+			switch (tmp->but_trajet) {
+					case -1 : 
+						printf("Non renseigné");
+						break;
+					case 0 : 
+						printf("Non renseigné");
+						break;
+					case 1 : 
+						printf("Domicile – travail");
+						break;
+					case 2 : 
+						printf("Domicile – ecole");
+						break;
+					case 3 : 
+						printf("Courses");
+						break;
+					case 4 : 
+						printf("Déplacement professionnel");
+						break;
+					case 5 : 
+						printf("Loisirs");
+						break;
+					default : 
+						printf("Autres");
+						break;
+				}
+			printf("\n");
 			while (t != NULL) {
 				printf("    Victime %d : \n", j);
 				switch (t->type) {
