@@ -3,11 +3,13 @@ Adrien :
 - Fonctions : 
     - Fonctions Victimes : création creerVictime, insertionVictime et libererVictime (13/11) ; liste chainée Victimes --> pile + finalisation des fonctions (19/11)
     - Fonctions Vehicules : création creerVehicule, insertionVehicule et libererVehicule (13/11) ; finalisation des fonctions + correction bugs (19/11) + correction du cas liste chainée = 1 véhicule
-    - Fonctions AVL : rotation gauche / droite et double rotations, equilibrage et libererAVL (13/11) ; correction bug dans creerAVL + harmonisation des notations (a->fg ----> a->g) + correction de la recherche d'un accident dans insertionAVL 
-        + finalisation de la fonction affichage + correction définition dans Fonctions.h (19/11)
-- fichier : 
+    - Fonctions AVL : rotation gauche / droite et double rotations, equilibrage et libererAVL + début code de affichageAVL (13/11) ; correction bug dans creerAVL + harmonisation des notations 
+        (a->fg ----> a->g) + correction de la recherche d'un accident dans insertionAVL + correction définition dans Fonctions.h (19/11) ; finalisation de la fonction affichageAVL (20/11)
+    - 
+- Fichier : 
     - création de Fonctions.h, FonctionsVictimes, FonctionsVéhicules et FonctionsAVL (13/11) + correction de bug (19/11)
-    - création de Programme_Crash_Data (19/11)
+    - création de Modes.c (19/11) : fonction executer_crash_data : récupère les données du csv, crée l'arbre (19/11) et demande année, id à l'utilisateur + affichage (20/11)
+    - création Programme.c (main principal) : exécute le bon mode en fonction de celui saisi par l'utilisateur
 
 
 Benjamin :
