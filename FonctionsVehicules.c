@@ -49,9 +49,9 @@ Vehicule* insertionVehicule(Vehicule* liste, Stats n) {
 Vehicule* libererVehicule(Vehicule* liste) { 
 	/*Fonction qui permet de libérer un véhicule et ses victimes*/
 	while (liste != NULL) {
-	    Vehicule* t = liste->next;
-	    t->victimes = libererVictime(t->victimes);
+	    Vehicule* t = liste;
 	    liste = liste->next;
+	    t->victimes = libererVictime(t->victimes);
 	    free(t);
 	}
 	return NULL;
