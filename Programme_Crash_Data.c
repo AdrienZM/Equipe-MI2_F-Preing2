@@ -1,10 +1,10 @@
 #include "Fonctions.h"
 
-int main(){
+int executer_crash_data(char *nom_fichier){
     Stats n;
     int h;
     AVL* a = NULL;
-    FILE* f = fopen("cy_crash_tech_small2_shuffled.txt", "r");
+    FILE* f = fopen(nom_fichier, "r");
     if (f == NULL) {
         printf("Le fichier de données n'existe pas");
         exit(1);
@@ -19,6 +19,28 @@ int main(){
         a = insertionAVL(a, n, &h);
     }
     fclose(f);
-    affichage(a, 2005, 1);
+    int annee = -1, id = -1;
+    char c = 'y';
+    do {
+    	do {
+			printf("Saisir l'année (2005 - 2024) et l'id de l'accident : ");
+			if (scanf("%d %d", &annee, &id) != 2) {
+				printf("\nErreur de saisie. Réessayer.\n");
+				annee = -1;
+				id = -1;
+			}
+			printf("\n");
+    	} while (annee == -1 && id == -1);
+    	affichageAVL(a, annee, id);
+    	printf("Autre accident ? y / n\n");
+    	do {
+    		if (scanf(" %c", &c) != 1) {
+				printf("\nErreur de saisie. Réessayer.\n");
+				c = 'a';
+			}
+    	} while (c == 'a');
+    } while (c == 'y');
+    a = libererAVL(a);
+    affichageAVL(a, annee, id);
     return 0;
 }
