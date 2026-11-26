@@ -141,74 +141,89 @@ void affichageAVL(AVL* a, int annee_saisie, int id_saisie) {
 		while (tmp != NULL) {
 			j = 1;
 			t = tmp->victimes;
-			printf("Véhicule %d :\n But du trajet : ", i);
+			printf("\u250C\u2500  Véhicule %d  \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n", i);
+			printf("\u2502 But du Trajet : ");
 			switch (tmp->but_trajet) {
 					case -1 : 
-						printf("Non renseigné");
+						printf("Non renseigné                                        \u2502\n");
 						break;
 					case 0 : 
-						printf("Non renseigné");
+						printf("Non renseigné                                        \u2502\n");
 						break;
 					case 1 : 
-						printf("Domicile – travail");
+						printf("Domicile – travail                                   \u2502\n");
 						break;
 					case 2 : 
-						printf("Domicile – ecole");
+						printf("Domicile – école                                     \u2502\n");
 						break;
 					case 3 : 
-						printf("Courses");
+						printf("Courses                                              \u2502\n");
 						break;
 					case 4 : 
-						printf("Déplacement professionnel");
+						printf("Déplacement professionnel                            \u2502\n");
 						break;
 					case 5 : 
-						printf("Loisirs");
+						printf("Loisirs                                              \u2502\n");
 						break;
 					default : 
-						printf("Autres");
+						printf("Autres                                               \u2502\n");
 						break;
 				}
-			printf("\n");
+				printf("\u251C\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252C\u2500\u2500\u2500\u2500\u2500\u2500\u2500");
+				printf("\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252C\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252C\u2500\u2500");
+				printf("\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252C\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n");
+				
+				printf("\u2502   Victime   \u2502     Rôle     \u2502   Genre   \u2502     Gravité     \u2502    Âge    \u2502\n");
+				
+				printf("\u251C\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253C\u2500\u2500\u2500\u2500\u2500\u2500\u2500");
+				printf("\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253C\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253C\u2500\u2500");
+				printf("\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253C\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n");
 			while (t != NULL) {
-				printf("    Victime %d : \n", j);
+				printf("\u2502     #%2d     ", j);
 				switch (t->type) {
 					case 1 : 
-						printf("        Conducteur | ");
+						printf("\u2502  Conducteur  \u2502");
 						break;
 					case 2 : 
-						printf("    	Passager | ");
+						printf("\u2502   Passager   \u2502");
 						break;
 					case 3 : 
-						printf("    	Piéton | ");
+						printf("\u2502    Piéton    \u2502");
 						break;
 				}
 				switch (t->genre) {
 					case 1 : 
-						printf("Homme | ");
+						printf("   Homme   \u2502");
 						break;
 					case 2 : 
-						printf("Femme | ");
+						printf("   Femme   \u2502");
 						break;
 				}
 				switch (t->gravite) {
 					case 1 : 
-						printf("Indemne | ");
+						printf("     Indemne     \u2502");
 						break;
 					case 2 : 
-						printf("Mort | ");
+						printf("       Mort      \u2502");
 						break;
 					case 3 : 
-						printf("Blessé léger | ");
+						printf("  Blessé léger   \u2502");
 						break;
 					case 4 : 
-						printf("Blessé grave | ");
+						printf("  Blessé grave   \u2502");
 						break;
 				}
-				printf("Age : %d\n", t->age);
+				if(t->age <= 1)
+					printf("  %2d an    \u2502\n", t->age);
+				else
+					printf("  %2d ans   \u2502\n", t->age);
 				t = t->next;
 				j++;
 			}
 			i++;
+			printf("\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500");
+			printf("\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500");
+			printf("\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n");
 			printf("\n");
 			tmp = tmp->next;
 		}
