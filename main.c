@@ -36,7 +36,8 @@ int main(int nombre_arguments, char *tableau_arguments[]) {
     }
     else if (strcmp(mode_traitement, "AGE_DATA") == 0) {
         printf("Mode AGE_DATA lance avec le fichier '%s'.\n", chemin_fichier);
-        // Plus tard : appeler ici la fonction du mode AGE_DATA
+        // 
     }
     else if (strcmp(mode_traitement, "CRASH_DATA") == 0) {
-        printf("Mode
+        printf("Mode" ); 
+
