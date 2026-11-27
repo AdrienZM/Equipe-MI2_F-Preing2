@@ -1,21 +1,48 @@
 Adrien : 
-- Structure : Victime, Vehicule, AVL (13/11) ; Stats + correction de bug (19/11)
-- Fonctions : 
-    - Fonctions Victimes : création creerVictime, insertionVictime et libererVictime (13/11) ; liste chainée Victimes --> pile + finalisation des fonctions (19/11)
-    - Fonctions Vehicules : création creerVehicule, insertionVehicule et libererVehicule (13/11) ; finalisation des fonctions + correction bugs (19/11) + correction du cas liste chainée = 1 véhicule
-    - Fonctions AVL : rotation gauche / droite et double rotations, equilibrage et libererAVL + début code de affichageAVL (13/11) ; correction bug dans creerAVL + harmonisation des notations 
-        (a->fg ----> a->g) + correction de la recherche d'un accident dans insertionAVL + correction définition dans Fonctions.h (19/11) ; finalisation de la fonction affichageAVL (20/11) + transformation fonction afichage en tabeau pour une meileure lecture
-    - Fonction executer_crash_data : récupère les données du csv, crée l'arbre (19/11) et demande année, id à l'utilisateur + affichage (20/11)
-- Fichier : 
-    - création de Fonctions.h, FonctionsVictimes, FonctionsVéhicules et FonctionsAVL (13/11) + correction de bug (19/11)
-    - création de Modes.c (19/11) : fonctions executer_crash_data
-    - création Programme.c (main principal) : exécute le bon mode en fonction de celui saisi par l'utilisateur
-    - création du Makefile (20/11) : pour partie AVL (20/11) ; correction bug makefile et vérification qu'il marche
+13/11
+    Structures :
+        Création des structures Victime, Véhicule et AVL.
+    Fonctions :
+        Victimes : création des fonctions creerVictime, insertionVictime et libererVictime
+        Véhicules : création des fonctions creerVehicule, insertionVehicule et libererVehicule
+        AVL : création des fonctions de rotation gauche et droite, de double rotation, d'équilibrage et de libération de l'arbre (libererAVL)
+        Début du développement de la fonction affichageAVL
+    Fichiers :
+        Création de Fonctions.h, FonctionsVictimes.c, FonctionsVehicules.c et FonctionsAVL.c
+19/11
+    Structures :
+        Création de la structure Stats
+        Corrections et ajustements des structures existantes
+    Fonctions :
+        Victimes : transformation de la liste chaînée de victimes en pile et finalisation des fonctions associées
+        Véhicules : finalisation des fonctions et correction de plusieurs bugs, notamment la gestion du cas où la liste chaînée ne contient qu'un seul véhicule
+        AVL : correction d'un bug dans creerAVL, harmonisation des notations (a->fg remplacé par a->g), correction de la recherche d'un accident dans insertionAVL, 
+              correction des déclarations de fonctions dans Fonctions.h, executer_crash_data : création de la fonction + récupérer les données du fichier CSV + construction de l'AVL
+    Fichiers :
+        Corrections de bugs et ajustements dans les fichiers de fonctions existants
+        Création de Programme.c, contenant le programme principal (main) et permettant de lancer le mode correspondant en fonction du choix de l'utilisateur
+20/11
+    Fonctions :
+        AVL : finalisation de la fonction affichageAVL, executer_crash_data : ajout de la saisie de l'année et de l'identifiant de l'accident par l'utilisateur, puis affichage des informations correspondantes
+    Fichiers : 
+        Création du Makefile pour automatiser la compilation de la partie AVL, début de la correction des bugs du Makefile + vérification de son bon fonctionnement (non fini)
+26/11
+    Fonctions : 
+        AVL : début de la transformation de l'affichage des données en tableau afin d'améliorer la lisibilité des résultats
+    Fichiers : 
+        Finalisation du Makefile
+27/11
+    Fonctions : 
+        AVL : finalisation de l'affichage en tableau 
+        Communs : création et finalisation d'un menu d'affichage (pour changer de mode après l'exécution en restant dans le programme
+        Modification de Programme.c pour le menu
+    Fichiers : 
+        Création de fichiers sur github pour simplifier la visibilité des fichiers
 
 Benjamin :
 - Création du fichier Fontion Commun (19/11)
 - Début de fichier FonctionTab (19/11)
-- j'ai terminé donc l'affichage, le menu, le tableau ...
+- j'ai terminé donc l'affichage, le menu, le tableau ... (20/11)
 
 Bersan : 
 - 
