@@ -1,7 +1,7 @@
 #include "Fonctions.h"
 
 AVL* creerAVL(Stats n) { 
-	/*Fonction qui permet la création d'un AVL contenant dans ses noeuds, une liste chainée de véhicule contenant une liste chainée de victimes*/
+	/*Fonction qui permet la création d'un noeud d'un AVL identifié par son année et son id_collision et contenant une liste chainée de véhicule contenant une liste chainée de victimes*/
 	AVL* a = malloc(sizeof(AVL));
 	if (a == NULL) {
 		printf("Malloc corrompu creerAVL\n");
@@ -9,7 +9,8 @@ AVL* creerAVL(Stats n) {
 	}
 	a->annee = n.annee;
 	a->id_collision = n.id_collision;
-	a->vehicules = creerVehicule(n); 
+	a->vehicules = creerVehicule(n);
+	a->eq = 0;
 	a->g = NULL;
 	a->d = NULL;
 	return a;
@@ -65,14 +66,18 @@ AVL* equilibrage(AVL* a) {
 	/*Fonction qui permet d'équilibrer un AVL*/
     if (a == NULL)
         return NULL;
-    if (a->eq == 2) {
-        if (a->d->eq >= 0) 
+    if (a->eq >= 2) {
+    	if (a->d == NULL)
+            return a;
+        else if (a->d->eq >= 0) 
             a = rotationG(a);
         else 
             a = doubleRotationG(a);
     }
-    else if (a->eq == -2) {
-        if (a->g->eq <= 0) 
+    else if (a->eq <= -2) {
+    	if (a->g == NULL)
+            return a;
+        else if (a->g->eq <= 0) 
             a = rotationD(a);
         else 
             a = doubleRotationD(a);
@@ -81,12 +86,12 @@ AVL* equilibrage(AVL* a) {
 }
 
 AVL* insertionAVL(AVL* a, Stats n, int* h) {
-	/*Fonction qui permet d'insérer une victime dans un AVL et rééquilibre l'arbre si besoin*/
-	if (a == NULL){
+	/*Fonction d'insérer une victime d'un accident de la route dans le véhicule correspondant du noeud correspondant ou d'en créer (noeud / véhicule) si besoin*/
+	if (a == NULL) {
 		*h = 1; 
 		return creerAVL(n);
 	}
-	else if (n.annee < a->annee || (n.annee == a->annee && n.id_collision < a->id_collision)){
+	else if (n.annee < a->annee || (n.annee == a->annee && n.id_collision < a->id_collision)) {
 		a->g = insertionAVL(a->g, n, h);
 		*h = -*h;
 	}
@@ -97,7 +102,7 @@ AVL* insertionAVL(AVL* a, Stats n, int* h) {
 		a->vehicules = insertionVehicule(a->vehicules, n);
 		return a;
 	}
-	if (*h != 0){
+	if (*h != 0) {
 		a->eq += *h;
 		a = equilibrage(a);
 		if (a->eq == 0)
@@ -109,7 +114,7 @@ AVL* insertionAVL(AVL* a, Stats n, int* h) {
 }
 
 AVL* libererAVL(AVL* a) {
-	/*Fonction qui permet de libérer tous les noeuds d'un AVL*/
+	/*Fonction qui permet de libérer tous les véhicules et les victimes de tous les accidents (ordre : victimes -> véhicules -> accident)*/
 	if (a == NULL)
 		return a;
 	a->g = libererAVL(a->g);
@@ -120,8 +125,9 @@ AVL* libererAVL(AVL* a) {
 }
 
 void affichageAVL(AVL* a, int annee_saisie, int id_saisie) {
-	/*Fonction qui permet d'afficher un AVL contenant des listes chainées qui contiennent des listes chainées*/
+	/*Fonction qui permet d'afficher un tableau contenant tous les véhicules liés à l'accident recherché ainsi que le but de leur trajet et chaque victime liée à chaque véhicule, leur rôle, genre, la gravité de leurs blessures et leur âge*/
 	
+	//Recherche du bon noeud
 	if (a == NULL) {
 	    printf("L'accident %d de l'année %d n'existe pas\n", id_saisie, annee_saisie);
 	    return;
@@ -135,49 +141,71 @@ void affichageAVL(AVL* a, int annee_saisie, int id_saisie) {
 	
 	else {
 		Vehicule* tmp = a->vehicules;
+		if (tmp == NULL) {
+   			printf("Aucun véhicule associé à cet accident.\n");
+			return;
+		}
 		Victime* t = tmp->victimes;
 		int i = 1, j = 1;
 		printf("=== Collision %d (Annee %d) ===\n", a->id_collision, a->annee);
+		
 		while (tmp != NULL) {
 			j = 1;
 			t = tmp->victimes;
-			printf("\u250C\u2500  Véhicule %d  \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n", i);
+			
+			printf("\u250C\u2500  Véhicule %d ", i); //début du tableau
+			for(int i = 0 ; i < 55 ; i++)
+				printf("\u2500");
+			printf("\u2510\n"); //fin de la ligne véhicule
+			
 			printf("\u2502 But du Trajet : ");
 			switch (tmp->but_trajet) {
 					case -1 : 
-						printf("Non renseigné                                        \u2502\n");
+						printf("Non renseigné                                       \u2502\n");
 						break;
 					case 0 : 
-						printf("Non renseigné                                        \u2502\n");
+						printf("Non renseigné                                       \u2502\n");
 						break;
 					case 1 : 
-						printf("Domicile – travail                                   \u2502\n");
+						printf("Domicile – travail                                  \u2502\n");
 						break;
 					case 2 : 
-						printf("Domicile – école                                     \u2502\n");
+						printf("Domicile – école                                    \u2502\n");
 						break;
 					case 3 : 
-						printf("Courses                                              \u2502\n");
+						printf("Courses                                             \u2502\n");
 						break;
 					case 4 : 
-						printf("Déplacement professionnel                            \u2502\n");
+						printf("Déplacement professionnel                           \u2502\n");
 						break;
 					case 5 : 
-						printf("Loisirs                                              \u2502\n");
+						printf("Loisirs                                             \u2502\n");
 						break;
 					default : 
-						printf("Autres                                               \u2502\n");
+						printf("Autres                                              \u2502\n");
 						break;
 				}
-				printf("\u251C\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252C\u2500\u2500\u2500\u2500\u2500\u2500\u2500");
-				printf("\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252C\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252C\u2500\u2500");
-				printf("\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252C\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n");
 				
-				printf("\u2502   Victime   \u2502     Rôle     \u2502   Genre   \u2502     Gravité     \u2502    Âge    \u2502\n");
+				printf("\u251C");
+				for(int i = 0 ; i < 69 ; i++){
+					if (i == 13 || i == 28 || i == 40 || i == 58)
+						printf("\u252C");
+					else
+						printf("\u2500");
+				}
+				printf("\u2524\n"); //fin de la ligne sous but trajet
 				
-				printf("\u251C\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253C\u2500\u2500\u2500\u2500\u2500\u2500\u2500");
-				printf("\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253C\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253C\u2500\u2500");
-				printf("\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253C\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n");
+				printf("\u2502   Victime   \u2502     Rôle     \u2502   Genre   \u2502     Gravité     \u2502    Âge   \u2502\n");
+				
+				printf("\u251C");
+				for(int i = 0 ; i < 69 ; i++){
+					if (i == 13 || i == 28 || i == 40 || i == 58)
+						printf("\u253C");
+					else
+						printf("\u2500");
+				}
+				printf("\u2524\n"); //fin de la ligne sous les types
+				
 			while (t != NULL) {
 				printf("\u2502     #%2d     ", j);
 				switch (t->type) {
@@ -191,6 +219,7 @@ void affichageAVL(AVL* a, int annee_saisie, int id_saisie) {
 						printf("\u2502    Piéton    \u2502");
 						break;
 				}
+				
 				switch (t->genre) {
 					case 1 : 
 						printf("   Homme   \u2502");
@@ -199,6 +228,7 @@ void affichageAVL(AVL* a, int annee_saisie, int id_saisie) {
 						printf("   Femme   \u2502");
 						break;
 				}
+				
 				switch (t->gravite) {
 					case 1 : 
 						printf("     Indemne     \u2502");
@@ -213,19 +243,26 @@ void affichageAVL(AVL* a, int annee_saisie, int id_saisie) {
 						printf("  Blessé grave   \u2502");
 						break;
 				}
-				if(t->age <= 1)
-					printf("  %2d an    \u2502\n", t->age);
+				
+				if (t->age <= 1)
+					printf("  %2d an   \u2502\n", t->age);
 				else
-					printf("  %2d ans   \u2502\n", t->age);
-				t = t->next;
+					printf("  %2d ans  \u2502\n", t->age); 
+				t = t->next; //fin de la ligne pour la victime #j
 				j++;
 			}
 			i++;
-			printf("\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500");
-			printf("\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500");
-			printf("\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n");
-			printf("\n");
+			
+			printf("\u2514");
+			for(int i = 0 ; i < 69 ; i++){
+				if (i == 13 || i == 28 || i == 40 || i == 58)
+					printf("\u2534");
+				else
+					printf("\u2500");
+			}
+			printf("\u2518\n");// fin du tableau
 			tmp = tmp->next;
 		}
 	}
+	return;
 }
