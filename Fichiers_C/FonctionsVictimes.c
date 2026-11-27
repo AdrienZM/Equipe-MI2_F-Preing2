@@ -1,7 +1,7 @@
 #include "Fonctions.h"
 
 Victime* creerVictime(Stats n) {
-	//Fonction qui permet la création d'une liste chainée contenant les infrmtions d'une victime (age, type, genre et sévérité)
+	/*Fonction qui permet la création d'une liste chainée contenant les informations d'une victime (age, type, genre et gravité)*/
 	Victime* v = malloc(sizeof(Victime));
 	if (v == NULL) {
 		printf("Malloc corrompu creerVictime\n");
@@ -25,8 +25,8 @@ Victime* insertionVictime(Victime* v, Stats n) {
 	return nouveau;
 }
 
-Victime* libererVictime(Victime* v){ 
-	/*Fonction qui permet de supprimer une victime dans une liste chainée*/
+Victime* libererVictime(Victime* v) { 
+	/*Fonction qui permet de supprimer toutes les victimes dans une liste chainée*/
 	while (v != NULL) {
         Victime* t = v->next;
         free(v);
