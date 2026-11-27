@@ -75,7 +75,7 @@ char menuTab(){
 
 
 void afficheTabStats(int tab[20][5], int an){
-	printf("\n En %d, il y a eu %d accident(s), qui ont tué %d personne(s), %d ont été blessé gravement, %d légerment, et %d sont indemne.\n\n", an, tab[an][0], tab[an][2],tab[an][3], tab[an][4], tab[an][1]);
+	printf("\n En %d, il y a eu %d accident(s), qui ont tué %d personne(s), %d ont été blessé gravement, %d légerment, et %d sont indemne.\n\n", an+2005, tab[an][0], tab[an][2],tab[an][3], tab[an][4], tab[an][1]);
 
 }
 
