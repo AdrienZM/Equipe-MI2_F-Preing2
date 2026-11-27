@@ -85,7 +85,7 @@ int executer_annee_data(char *nom_fichier){
     FILE *fichier = fopen(nom_fichier, "r");
 
     if (fichier == NULL) {
-        printf("Erreur ouverture fichier");
+        printf("Erreur ouverture fichier\n");
         exit(1);
     }
 
