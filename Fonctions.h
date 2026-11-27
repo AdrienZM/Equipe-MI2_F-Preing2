@@ -7,6 +7,15 @@
 #include <string.h>
 #include <math.h>
 
+// Mode Year Data
+int choixAnnee();
+char menuTab();
+void afficheTabStats(int tab[20][5], int an);
+int executer_annee_data(char *argv);
+
+// Mode Age Data
+
+// Mode Crash Data
 // Fonctions Victime
 
 Victime* creerVictime(Stats n);
@@ -29,12 +38,12 @@ AVL* doubleRotationD(AVL* a);
 AVL* equilibrage(AVL* a);
 AVL* insertionAVL(AVL* a, Stats n, int* h);
 AVL* libererAVL(AVL* a);
-
-
-void affichage(AVL* a, int annee_saisie, int id_saisie);
+void affichageAVL(AVL* a, int annee_saisie, int id_saisie);
+int executer_crash_data(char *argv);
 
 // Fonction Commun
 
-void videBuffer();
+void viderBuffer();
+int afficherMenu();
 
 #endif
