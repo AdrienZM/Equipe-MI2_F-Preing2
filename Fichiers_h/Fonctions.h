@@ -15,6 +15,16 @@ int executer_annee_data(char *argv);
 
 // Mode Age Data
 
+Liste *creerListe(Stats n);
+
+Liste* AjoutDonnees(Liste *liste, Stats n);
+Liste* rechercheAge(Liste*l, int valeur);
+
+void libererListe(Liste*l);
+Liste* insertionListe(Liste *l, Stats n);
+void afficherListe(Liste* l);
+int executer_age_data(char *nom_fichier);
+
 // Mode Crash Data
 // Fonctions Victime
 
