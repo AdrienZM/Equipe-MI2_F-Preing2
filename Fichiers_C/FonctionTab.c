@@ -26,7 +26,7 @@ int choixAnnee() {
 					printf("┻");
 			}
 				
-			else if (j == 1){
+			else if (j == 1) {
 				if (i % 2 == 0)
 					printf("┃");
 				else
@@ -36,17 +36,14 @@ int choixAnnee() {
 	}
 	
 	printf("\n Entrez l'année (2005 - 2024) dont vous souhaitez consulter les statistiques : ");
-	do{
-		if ((scanf("%d\n", &nb) != 1) || nb < 2005 || nb > 2024) {
+	do {
+		if ((scanf("%d", &nb) != 1) || nb < 2005 || nb > 2024) {
 			secu = 1;	//force la condition de rentrer de la boucle while
 			printf("Une erreur c'est produite, vérifiez bien que la valeur entrée est une année comprise entre 2005 et 2024 inclu.\n Veulliez recommencer : ");
 		}
 			
-		else {
-			nb -= 2005;
-			secu=0;
-		}
-		
+		else 
+			secu = 0;
 		viderBuffer();
 	} while (secu == 1);
 	return nb;
@@ -55,11 +52,10 @@ int choixAnnee() {
 
 char menuTab() {
 	char var;
-	int secu=0;
-	int verif=0;
+	int secu = 0;
 	printf("Souhaitez vous consulter les statistiques d'une année ? Oui : o ; Non : n\n");
 	do{
-		if ((scanf(" %c\n", &var) != 1) || (var != 'o' && var != 'n')) {
+		if ((scanf(" %c", &var) != 1) || (var != 'o' && var != 'n')) {
 			secu = 1;
 			printf("Une erreur c'est produite, vérifiez bien que la valeur entrée est une année comprise entre 2005 et 2024 inclu.\n Veulliez recommencer : ");
 		}
@@ -76,8 +72,7 @@ char menuTab() {
 }
 
 void afficheTabStats(int tab[20][5], int an) {
-	printf("\n En %d, il y a eu %d accident(s), 
-		qui ont tué %d personne(s), %d ont été blessé gravement, %d légerment, et %d sont indemne.\n\n", 
+	printf("\n En %d, il y a eu %d accident(s), qui ont tué %d personne(s), %d ont été blessé gravement, %d légerment, et %d sont indemne.\n\n", 
 		an+2005, tab[an][0], tab[an][2],tab[an][3], tab[an][4], tab[an][1]);
 }
 
