@@ -4,7 +4,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra -g -MMD -MP
 LDFLAGS = -lm
 
-SRCS = Programme.c FonctionsTab.c FonctionsAge.c FonctionsVictimes.c FonctionsVehicules.c FonctionsAVL.c Programme_Crash_Data.c
+SRCS = Programme.c FonctionsCreation.c FonctionsInsertion.c FonctionsLiberer.c FonctionsModes.c FonctionsAffichage.c
 
 OBJS = $(SRCS:.c=.o)
 DEPS = $(OBJS:.o=.d)
