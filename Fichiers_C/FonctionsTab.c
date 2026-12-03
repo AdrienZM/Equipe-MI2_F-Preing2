@@ -47,7 +47,6 @@ int choixAnnee() {
 		viderBuffer();
 	} while (secu == 1);
 	return nb;
-	
 }
 
 char menuTab() {
@@ -76,10 +75,20 @@ void afficheTabStats(int tab[20][5], int an) {
 		an+2005, tab[an][0], tab[an][2],tab[an][3], tab[an][4], tab[an][1]);
 }
 
+int existe(FILE* f, int annee, int id) {
+    int a, b; //annee, id
+    while(fscanf(f, "%d %d", &a, &b) == 2) {
+        if (a == annee && b == id)
+            return 1;
+    }
+    return 0;
+}
+
 int executer_annee_data(char *nom_fichier) {
 	int tab[20][5];
 	 // Ouvrir le fichier CSV
     FILE *fichier = fopen(nom_fichier, "r");
+	FILE *f = fopen("fichier_id.txt", "w");
     if (fichier == NULL) {
         printf("Erreur ouverture fichier\n");
         exit(1);
@@ -90,7 +99,7 @@ int executer_annee_data(char *nom_fichier) {
     fgets(ligne, sizeof(ligne), fichier);
 	
 	//Initialiser le tableau à 0
-	for (int i = 0 ; i < 20 ; i++){
+	for (int i = 0 ; i < 20 ; i++) {
 		for (int j = 0 ; j < 5 ; j++) {
 			tab[i][j] = 0;
 		}
@@ -101,14 +110,18 @@ int executer_annee_data(char *nom_fichier) {
 		&lecture.id_vehicule, &lecture.localisation, &lecture.type, &lecture.gravite, 
 		&lecture.genre, &lecture.annee_naissance, &lecture.but_trajet) == 9) {
 	
-		if (tab[lecture.annee-2005][0] < lecture.id_collision)
-			tab[lecture.annee-2005][0] = lecture.id_collision;
+		if (existe(f, lecture.annee, lecture.id_collision) == 0) {
+		    fprintf(f, "%d %d\n", lecture.annee, lecture.id_collision);
+		    tab[lecture.annee-2005][0] ++;
+		}
 		tab[lecture.annee-2005][lecture.gravite]++;
 	}
 	int an = 0;
-	do{
+	do {
 		an = choixAnnee();
 		afficheTabStats(tab, an - 2005);
 	} while(menuTab() == 'o');
+	fclose(f);
+	fclose(fichier);
 	return 1;
 }
