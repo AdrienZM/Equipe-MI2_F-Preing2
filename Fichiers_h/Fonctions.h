@@ -22,7 +22,7 @@ Liste* rechercheAge(Liste*l, int valeur);
 
 void libererListe(Liste*l);
 Liste* insertionListe(Liste *l, Stats n);
-void afficherListe(Liste* l);
+void afficherListe(Liste* l, int choix, int parametre);
 int executer_age_data(char *nom_fichier);
 
 // Mode Crash Data
