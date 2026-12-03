@@ -15,6 +15,7 @@ int afficherMenu() {
         }
         viderBuffer();
     }
+	
     if (choix == 1) {
     	do {
 		    printf("\033[2J\033[H");
@@ -31,7 +32,7 @@ int afficherMenu() {
 		    printf("Votre choix : ");
 
 		    if (scanf("%d", &choix) != 1) {
-		        printf("\nMauvase saisie.\n");
+		        printf("\nMauvaise saisie.\n");
 		        choix = -1;
 		    }
 		    viderBuffer();
