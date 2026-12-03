@@ -38,6 +38,15 @@ Adrien :
         Modification de Programme.c pour le menu
     Fichiers : 
         Création de fichiers sur github pour simplifier la visibilité des fichiers
+1/12
+    Fonctions : 
+        fonctions créationListe, insertionListe, libererListe pour la partie pyramide des âges + création de la structure Donnees (et changement sur Liste)
+3/12
+    Fonctions : 
+        fonctions AjoutDonnees, afficherListe, pourcentage, existe
+    Fichiers : 
+        Remodulation des fonctions en fichiers idées : FonctionsCreation, FonctionsDivers, FonctionsInsertion, FonctionsLiberer, FonctionsModes et , FonctionsAffichage
+        Modification du Makefile en fonction de ces fichiers
 
 Benjamin :
 - Création du fichier Fontion Commun (19/11)
