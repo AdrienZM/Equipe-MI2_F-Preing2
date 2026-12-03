@@ -11,6 +11,7 @@
 int choixAnnee();
 char menuTab();
 void afficheTabStats(int tab[20][5], int an);
+int existe(FILE* f, int annee, int id);
 int executer_annee_data(char *argv);
 
 // Mode Age Data
@@ -22,7 +23,8 @@ Liste* rechercheAge(Liste*l, int valeur);
 
 void libererListe(Liste*l);
 Liste* insertionListe(Liste *l, Stats n);
-void afficherListe(Liste* l, int choix, int parametre);
+float pourcentage(float val, float tot);
+void afficherListe(Liste* l, char choix, int genre, int type);
 int executer_age_data(char *nom_fichier);
 
 // Mode Crash Data
