@@ -47,6 +47,14 @@ Adrien :
     Fichiers : 
         Remodulation des fonctions en fichiers idées : FonctionsCreation, FonctionsDivers, FonctionsInsertion, FonctionsLiberer, FonctionsModes et , FonctionsAffichage
         Modification du Makefile en fonction de ces fichiers
+4/12
+    Fonctions : 
+        fonction affichageListe finie avec un graphique et des couleurs pour aider à la compréhension + correction des statistiques
+        écriture des default sur les switchs 
+        traitement des lignes à année de naissance corrompue (année = 0 ==> âge > 2005) dans insertionListe
+    Fichiers : 
+        début de la documentation du projet (fichiers structures et modes)
+        Réorganisation du fichier fonctions.h en partie comme pour la modulation des fichiers (création, insertion...)
 
 Benjamin :
 - Création du fichier Fontion Commun (19/11)
