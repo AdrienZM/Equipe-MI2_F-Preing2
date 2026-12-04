@@ -27,7 +27,7 @@ Liste* AjoutDonnees(Liste *liste, Stats n) {
     if (liste == NULL)
         liste = creerListe(n);
     switch(n.genre) {
-	    case 0 : 
+	    default : 
 	        switch(n.type) {
 	            case 1 : liste->d.conducteur_a ++ ; break;
 	            case 2 : liste->d.passager_a ++ ; break;
