@@ -379,5 +379,5 @@ void graphique(float total, float valeur){
 		else
 			printf(" ");
 	}
-	printf("|\n");
+	printf("\033[0m|\n");
 }
