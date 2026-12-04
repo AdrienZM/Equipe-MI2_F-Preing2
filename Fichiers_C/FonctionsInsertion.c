@@ -2,6 +2,8 @@
 
 Liste* insertionListe(Liste *l, Stats n) {
     int a = n.annee - n.annee_naissance;
+    if (n.annee_naissance < 1800)
+    	return l;
     if (l == NULL)
         return AjoutDonnees(l, n);
 
