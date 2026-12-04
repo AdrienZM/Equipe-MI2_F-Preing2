@@ -3,7 +3,7 @@
 int executer_annee_data(char *nom_fichier) {
 	int tab[20][5];
 	 // Ouvrir le fichier CSV
-    FILE *fichier = fopen("cy_crash_tech_small2_shuffled.txt", "r");
+    FILE *fichier = fopen(nom_fichier, "r");
     FILE *f = fopen("fichier_id.txt", "w");
     if (fichier == NULL) {
         printf("Erreur ouverture fichier\n");
@@ -43,7 +43,7 @@ int executer_annee_data(char *nom_fichier) {
 }
 
 int executer_age_data(char *nom_fichier) {
-	FILE *fichier = fopen("cy_crash_tech_small2_shuffled.txt", "r"); 
+	FILE *fichier = fopen(nom_fichier, "r"); 
 	
 	if (fichier == NULL) { 
 		printf ("Erreur d'ouverture de fichier .\n"); 
@@ -56,7 +56,8 @@ int executer_age_data(char *nom_fichier) {
 	
 	Liste* liste = NULL;
 	while (fscanf(fichier, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &lecture.annee, &lecture.id_collision, &lecture.id_vehicule, &lecture.localisation, &lecture.type, &lecture.gravite, &lecture.genre, &lecture.annee_naissance, &lecture.but_trajet) == 9) 
-		liste = insertionListe(liste, lecture);
+        liste = insertionListe(liste, lecture);
+	
 	
 	char c, choix;
 	int genre = 0, type = 0, parametre = 0;
@@ -130,7 +131,7 @@ int executer_crash_data(char *nom_fichier) {
     Stats n;
     int h;
     AVL* a = NULL;
-    FILE* f = fopen("cy_crash_tech_small2_shuffled.txt", "r");
+    FILE* f = fopen(nom_fichier, "r");
     
     if (f == NULL) {
         printf("Le fichier de données n'existe pas.\n");
