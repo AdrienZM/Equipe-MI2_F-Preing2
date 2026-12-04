@@ -1,3 +1,8 @@
+#ifndef FONCTIONS_H
+#define FONCTIONS_H
+
+#include "Structures.h"
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
@@ -14,6 +19,7 @@ Liste* AjoutDonnees(Liste *liste, Stats n);
 Liste* insertionListe(Liste *l, Stats n);
 Victime* insertionVictime(Victime* v, Stats n);
 Vehicule* insertionVehicule(Vehicule* liste, Stats n);
+AVL* insertionAVL(AVL* a, Stats n, int* h);
 
 
 //Fonctions pour libérer la mémoire
