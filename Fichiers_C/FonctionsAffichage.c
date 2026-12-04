@@ -111,6 +111,17 @@ void afficheTabStats(int tab[20][5], int an) {
 		an+2005, tab[an][0], tab[an][2],tab[an][3], tab[an][4], tab[an][1]);
 }
 
+void graphique(float total, float valeur) {
+	int a = 100 * valeur / total;
+	for (int i = 0 ; i < 100 ; i++) {
+		if (i < a)
+			printf("\u25A0");
+		else
+			printf(" ");
+	}
+	printf("|\n");
+}
+
 void afficherListe(Liste* l, char choix, int genre, int type) {
     if (l == NULL)
         return;
@@ -442,15 +453,4 @@ void affichageAVL(AVL* a, int annee_saisie, int id_saisie) {
 		}
 	}
 	return;
-}
-
-void graphique(float total, float valeur) {
-	int a = 100 * valeur / total;
-	for (int i = 0 ; i < 100 ; i++) {
-		if (i < a)
-			printf("\u25A0");
-		else
-			printf(" ");
-	}
-	printf("|\n");
 }
