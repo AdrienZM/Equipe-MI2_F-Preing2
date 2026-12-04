@@ -1,8 +1,17 @@
 #include "Fonctions.h"
 
 int executer_annee_data(char *nom_fichier) {
+	/*Fonction exécutant le mode YEAR_DATA : 
+	- initialise un tableau à 2 dimensions à 0 
+	-- 1er tableau pour les années : 2005 - 2024
+	-- 2e tableau : 1ère case pour le nombre d'accidents dans l'année, 2e - 5e case : nombre de personnes indemnes, mortes, blessées légèrement, sévèrement
+	- demande à l'utilisateur l'année qu'il veut consulter
+	- affiche les données de l'année
+	- demande à l'utilisateur s'il veut consulter une autre années
+	-- si oui, recommence depuis affiche les données
+	-- sinon, quitte le programme*/
 	int tab[20][5];
-	 // Ouvrir le fichier CSV
+	// Ouvrir le fichier CSV
     FILE *fichier = fopen(nom_fichier, "r");
     FILE *f = fopen("fichier_id.txt", "w");
     if (fichier == NULL) {
@@ -43,6 +52,13 @@ int executer_annee_data(char *nom_fichier) {
 }
 
 int executer_age_data(char *nom_fichier) {
+	/*Fonction qui exécute le mode AGE_DATA : 
+	- créer une liste où un chainon représente un âge
+	- demande à l'utilisateur quelle statistiques il veut consulter
+	- demande à l'utilisateur s'il veut utiliser un filtre
+	-- si oui, demande quel filtre utiliser
+	- affiche les données pour tous les âges
+	- libère la liste et quitte le programme*/
 	FILE *fichier = fopen(nom_fichier, "r"); 
 	
 	if (fichier == NULL) { 
@@ -126,7 +142,8 @@ int executer_crash_data(char *nom_fichier) {
 	- vérifie qu'il existe
 	-- si oui, affiche toutes les informations liées à cet accident
 	-- si non, affiche un message sur sa non existence
-	- demande à l'utilisateur s'il veut regarder un autre accident*/
+	- demande à l'utilisateur s'il veut regarder un autre accident
+	-- si non, libère l'arbre et toutes les listes contenues dans les noeuds*/
 	
     Stats n;
     int h;
