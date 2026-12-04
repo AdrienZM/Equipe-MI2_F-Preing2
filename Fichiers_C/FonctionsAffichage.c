@@ -374,7 +374,7 @@ void affichageAVL(AVL* a, int annee_saisie, int id_saisie) {
 void graphique(float total, float valeur){
 	int a= 100*valeur/total;
 	for(int i =0; i< 100; i++){
-		if(i<=a)
+		if(i<a)
 			printf("\u25A0");
 		else
 			printf(" ");
