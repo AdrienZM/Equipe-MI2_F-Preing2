@@ -10,6 +10,7 @@ int executer_annee_data(char *nom_fichier) {
 	- demande à l'utilisateur s'il veut consulter une autre années
 	-- si oui, recommence depuis affiche les données
 	-- sinon, quitte le programme*/
+	
 	int tab[20][5];
 	// Ouvrir le fichier CSV
     FILE *fichier = fopen(nom_fichier, "r");
@@ -41,11 +42,21 @@ int executer_annee_data(char *nom_fichier) {
 		}
 		tab[lecture.annee-2005][lecture.gravite]++;
 	}
+	//fin du remplissage du tableau
 	int an = 0;
-	do{
+	char c;
+	do {
 		an = choixAnnee();
 		afficheTabStats(tab, an - 2005);
-	} while(menuTab() == 'o');
+		printf("Souhaitez - vous consulter une autre année ? Oui : 'o' ; Non : 'n'\n");
+		do {
+			if (scanf(" %c", &c) != 1 || (c != 'o' && c != 'n')) {
+				printf("Erreur. Mauvaise saisie.\n");
+				c = 'a';
+			}
+			viderBuffer();
+		} while (c == 'a');
+	} while(c == 'o');
 	fclose(f);
 	fclose(fichier);
 	return 1;
@@ -59,6 +70,7 @@ int executer_age_data(char *nom_fichier) {
 	-- si oui, demande quel filtre utiliser
 	- affiche les données pour tous les âges
 	- libère la liste et quitte le programme*/
+	
 	FILE *fichier = fopen(nom_fichier, "r"); 
 	
 	if (fichier == NULL) { 
@@ -74,7 +86,7 @@ int executer_age_data(char *nom_fichier) {
 	while (fscanf(fichier, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &lecture.annee, &lecture.id_collision, &lecture.id_vehicule, &lecture.localisation, &lecture.type, &lecture.gravite, &lecture.genre, &lecture.annee_naissance, &lecture.but_trajet) == 9) 
         liste = insertionListe(liste, lecture);
 	
-	
+	//fin de la création de la liste chainée
 	char c, choix;
 	int genre = 0, type = 0, parametre = 0;
 	
@@ -121,6 +133,7 @@ int executer_age_data(char *nom_fichier) {
 			}
 		}
 	} while (parametre < 0 || parametre > 6);
+	
 	switch(parametre) {
 	    case 1 : genre = 1 ; break;
 	    case 2 : genre = 2 ; break;
@@ -138,12 +151,13 @@ int executer_age_data(char *nom_fichier) {
 int executer_crash_data(char *nom_fichier) {
 	/*Fonction qui execute le mode crash data : 
 	- créer un AVL où chaque noeud est un accident
-	- demande à l'utilisateur de saisir une année et iun identifiant pour accéder à un accident
+	- demande à l'utilisateur de saisir une année et un identifiant pour accéder à un accident
 	- vérifie qu'il existe
 	-- si oui, affiche toutes les informations liées à cet accident
 	-- si non, affiche un message sur sa non existence
 	- demande à l'utilisateur s'il veut regarder un autre accident
-	-- si non, libère l'arbre et toutes les listes contenues dans les noeuds*/
+	-- si oui repare de la demande à l'utilisateur
+	-- sinon, libère l'arbre et toutes les listes contenues dans les noeuds*/
 	
     Stats n;
     int h;
