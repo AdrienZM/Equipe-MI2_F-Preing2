@@ -1,6 +1,7 @@
 #include "Fonctions.h"
 
 void libererListe(Liste* l) {
+	/*Fonction qui permet de libérer la mémoire allouée dynamiquement d'une liste chainée*/
 	if (l != NULL) {
 		Liste* l1 = l;
 		l = l->suivant;
