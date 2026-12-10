@@ -1,6 +1,7 @@
 #include "Fonctions.h"
 
 Liste *creerListe(Stats n) {
+	/*Fonction qui permet de créer dynamiquement et d'initialiser un chainon d'une liste chainée*/
 	Liste *nouveau = malloc(sizeof(Liste)); 
 	if (nouveau == NULL) { 
 		printf("Erreur.\n"); 
@@ -24,6 +25,7 @@ Liste *creerListe(Stats n) {
 }
 
 Liste* AjoutDonnees(Liste *liste, Stats n) {
+	/*Fonction qui permet de mettre à jour les données d'un chainon liste*/
     if (liste == NULL)
         liste = creerListe(n);
     switch(n.genre) {
