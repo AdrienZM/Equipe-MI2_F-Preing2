@@ -1,6 +1,7 @@
 #include "Fonctions.h"
 
 Liste* insertionListe(Liste *l, Stats n) {
+	/*Fonction qui permet d'ajouter les données de n au bon chainon âge de la liste chainée (le créer si besoin)*/
     int a = n.annee - n.annee_naissance;
     if (n.annee_naissance < 1800)
     	return l;
