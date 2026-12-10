@@ -32,7 +32,6 @@ AVL* libererAVL(AVL* a);
 //Fonctions d'affichage
 int afficherMenu();
 int choixAnnee();
-char menuTab();
 void afficheTabStats(int tab[20][5], int an);
 void afficherListe(Liste* l, char choix, int genre, int type);
 void graphique(float total, float valeur);
