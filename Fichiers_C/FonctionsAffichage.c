@@ -1,6 +1,7 @@
 #include "Fonctions.h"
 
 int afficherMenu() {
+	/*Fonction qui permet d'afficher le menu pour choisir un mode d'exécution*/
     int choix = -1;
 	printf("Souhaitez - vous essayer un autre mode ? \n Oui : 1 ; Non : 0\n");
 	while (choix < 0 || choix > 1) {
@@ -10,6 +11,7 @@ int afficherMenu() {
         }
         viderBuffer();
     }
+    
     if (choix == 1) {
     	do {
 		    printf("\033[2J\033[H");
@@ -36,82 +38,52 @@ int afficherMenu() {
 }
 
 int choixAnnee() {
+	/*Fonction qui permet d'afficher le menu pour le mode Annee_Data et demander l'année à consulter*/
 	int nb = 0, secu = 0;
-	for(int j = 0 ; j < 3 ; j++) {
-		for(int i = 0 ; i < 41 ; i++) {
-			if (j == 0) {
-				if (i == 0)
-					printf("\n┏");
-				else if (i == 40)
-					printf("┓\n");
-				else if (i % 2 == 1)
-					printf("━━━━");
-				else if (i % 2 == 0)
-					printf("┳");
-			}
-				
-			else if (j == 2) {
-				if (i == 0)
-					printf("\n┗");
-				else if (i == 40)
-					printf("┛\n");
-				else if (i % 2 == 1)
-					printf("━━━━");
-				else if (i % 2 == 0)
-					printf("┻");
-			}
-				
-			else if (j == 1) {
-				if (i % 2 == 0)
-					printf("┃");
-				else
-					printf("%d", 2005+(i/2));
-			}
-		}
-	}
 	
-	printf("\n Entrez l'année (2005 - 2024) dont vous souhaitez consulter les statistiques : ");
+	printf("\n┏");
+	for(int i = 0 ; i < 139 ; i++) {
+		if (i == 6 || i == 13 || i == 20 || i == 27 || i == 34 || i == 41 || i == 48 || i == 55 || i == 62 || i == 69 || i == 76 || i == 83 || i == 90 || i == 97 || i == 104 || i == 111|| i == 118|| i == 125|| i == 132)
+			printf("┳");
+		else
+			printf("━");
+	}
+	printf("┓\n");
+	
+	for(int i = 0 ; i < 20 ; i++) 
+		printf("┃ %d ", i+2005);
+	printf("┃\n");
+	
+	printf("┗");
+	for(int i = 0 ; i < 139 ; i++) {
+		if (i == 6 || i == 13 || i == 20 || i == 27 || i == 34 || i == 41 || i == 48 || i == 55 || i == 62 || i == 69 || i == 76 || i == 83 || i == 90 || i == 97 || i == 104 || i == 111|| i == 118|| i == 125|| i == 132)
+			printf("┻");
+		else 
+			printf("━");
+	}
+	printf("┛\n");
+	
 	do {
+		printf("\n Entrez l'année (2005 - 2024) dont vous souhaitez consulter les statistiques : ");
 		if ((scanf("%d", &nb) != 1) || nb < 2005 || nb > 2024) {
-			secu = 1; //force la condition de rentrer de la boucle while
-			printf("Une erreur c'est produite, vérifiez bien que la valeur entrée est une année comprise entre 2005 et 2024 inclu.\n Veulliez recommencer : ");
+			secu = 1;
+			printf("Erreur. Vérifiez que la valeur saisie est une année comprise entre 2005 et 2024 inclus.\n");
 		}
-			
 		else 
 			secu = 0;
 		viderBuffer();
 	} while (secu == 1);
 	return nb;
-	
-}
-
-char menuTab() {
-	char var;
-	int secu = 0;
-	printf("Souhaitez vous consulter les statistiques d'une année ? Oui : o ; Non : n\n");
-	do{
-		if ((scanf(" %c", &var) != 1) || (var != 'o' && var != 'n')) {
-			secu = 1;
-			printf("Une erreur c'est produite, vérifiez bien que la valeur entrée est une année comprise entre 2005 et 2024 inclu.\n Veulliez recommencer : ");
-		}
-			
-		else {
-			if (var >= 'A' && var <= 'Z')
-				var += 'a' - 'A';
-			secu = 0;
-		}
-		
-		viderBuffer();
-	} while (secu == 1);
-	return var;		
 }
 
 void afficheTabStats(int tab[20][5], int an) {
+	/*Fonction qui permet d'afficher les statistiques des accidents d'une année*/
 	printf("\n En %d, il y a eu %d accident(s), qui ont tué %d personne(s), %d ont été blessé gravement, %d légerment, et %d sont indemne.\n\n", 
 		an+2005, tab[an][0], tab[an][2],tab[an][3], tab[an][4], tab[an][1]);
 }
 
 void graphique(float total, float valeur) {
+	/*Fonction qui permet d'afficher un graphique composé d'un caractère unicode*/
 	int a = 100 * valeur / total;
 	for (int i = 0 ; i < 100 ; i++) {
 		if (i < a)
