@@ -144,25 +144,25 @@ void afficherListe(Liste* l, char choix, int genre, int type) {
         if (type == 0 || type == 1) { //0 : tous ; 1 : conducteurs
         
             if (genre == 0) { //sans filtre sur le type
-                printf("\033[31m Conducteurs : %.2f %%\n", pourcentage(total_cond, total));
+                printf("\033[31m Conducteurs : %06.2f %%         |", pourcentage(total_cond, total));
                 graphique(total, total_cond);
             	printf("\033[0m");
             }
             
             else if (genre == 1) { //hommes
-                printf("\033[31m Hommes conducteurs : %.2f %%\n", pourcentage(l->d.conducteur_h, total_h));
+                printf("\033[31m Hommes conducteurs : %06.2f %%  |", pourcentage(l->d.conducteur_h, total_h));
                 graphique(total_h, l->d.conducteur_h);
             	printf("\033[0m");
             }
             
             else if (genre == 2) { //femmes
-                printf("\033[31m Femmes conductrices : %.2f %%\n", pourcentage(l->d.conducteur_f, total_f));
+                printf("\033[31m Femmes conductrices : %06.2f %% |", pourcentage(l->d.conducteur_f, total_f));
                 graphique(total_f, l->d.conducteur_f);
             	printf("\033[0m");
             }
             
             else if (genre == 3) { //autres
-                printf("\033[31m Autres conducteurs : %.2f %%\n", pourcentage(l->d.conducteur_a, total_a));
+                printf("\033[31m Autres conducteurs : %06.2f %%  |", pourcentage(l->d.conducteur_a, total_a));
                 graphique(total_a, l->d.conducteur_a);
             	printf("\033[0m");
             }
@@ -171,25 +171,25 @@ void afficherListe(Liste* l, char choix, int genre, int type) {
         if (type == 0 || type == 2) { //0 : tous ; 2 : passagers
         
             if (genre == 0) { //sans filtre sur le type
-                printf("\033[33m Passagers : %.2f %%\n", pourcentage(total_pas, total));
+                printf("\033[33m Passagers : %06.2f %%           |", pourcentage(total_pas, total));
                 graphique(total, total_pas);
             	printf("\033[0m");
             }
                 
             else if (genre == 1) { //hommes
-                printf("\033[33m Hommes passagers : %.2f %%\n", pourcentage(l->d.passager_h, total_h));
+                printf("\033[33m Hommes passagers : %06.2f %%    |", pourcentage(l->d.passager_h, total_h));
                 graphique(total_h, l->d.passager_h);
             	printf("\033[0m");
             }
             
             else if (genre == 2) { //femmes
-                printf("\033[33m Femmes passagères : %.2f %%\n", pourcentage(l->d.passager_f, total_f));
+                printf("\033[33m Femmes passagères : %06.2f %%   |", pourcentage(l->d.passager_f, total_f));
            	 graphique(total_f, l->d.passager_f);
             	printf("\033[0m");
             }
             
             else if (genre == 3) { //autres
-                printf("\033[33m Autres passagers : %.2f %%\n", pourcentage(l->d.passager_a, total_a));
+                printf("\033[33m Autres passagers : %06.2f %%    |", pourcentage(l->d.passager_a, total_a));
                 graphique(total_a, l->d.passager_a);
             	printf("\033[0m");
             }
@@ -198,25 +198,25 @@ void afficherListe(Liste* l, char choix, int genre, int type) {
         if (type == 0 || type == 3) { //0 : tous ; 3 : piétons
         
             if (genre == 0) { //sans filtre sur le type
-                printf("\033[32m Piétons : %.2f %%\n", pourcentage(total_pie, total));
+                printf("\033[32m Piétons : %06.2f %%             |", pourcentage(total_pie, total));
                 graphique(total, total_pie);
             	printf("\033[0m");
             }
             
             else if (genre == 1) { //hommes
-                printf("\033[32m Hommes piétons : %.2f %%\n", pourcentage(l->d.pieton_h, total_h));
+                printf("\033[32m Hommes piétons : %06.2f %%      |", pourcentage(l->d.pieton_h, total_h));
                 graphique(total_h, l->d.pieton_h);
             	printf("\033[0m");
             }
             
             else if (genre == 2) { //femmes
-                printf("\033[32m Femmes piétonnes : %.2f %%\n", pourcentage(l->d.pieton_f, total_f));
+                printf("\033[32m Femmes piétonnes : %06.2f %%    |", pourcentage(l->d.pieton_f, total_f));
                 graphique(total_f, l->d.pieton_f);
             	printf("\033[0m");
             }
             
             else if (genre == 3) { //autres
-                printf("\033[32m Autres piétons : %.2f %%\n", pourcentage(l->d.pieton_a, total_a));
+                printf("\033[32m Autres piétons : %06.2f %%      |", pourcentage(l->d.pieton_a, total_a));
                 graphique(total_a, l->d.pieton_a);
             	printf("\033[0m");
             }
@@ -231,26 +231,26 @@ void afficherListe(Liste* l, char choix, int genre, int type) {
         if (genre == 0 || genre == 1) {
             
             if (type == 0) { //sans filtre sur le genre
-            	printf("\033[94m Hommes : %.2f %%\n", pourcentage(total_h, total));
+            	printf("\033[94m Hommes : %06.2f %%              |", pourcentage(total_h, total));
             	graphique(total, total_h);
             	printf("\033[0m");
             }
             
             else if (type == 1) { //conducteurs
-                printf("\033[94m Hommes conducteurs : %.2f %%\n", pourcentage(l->d.conducteur_h, total_cond));
+                printf("\033[94m Hommes conducteurs : %06.2f %%  |", pourcentage(l->d.conducteur_h, total_cond));
                 graphique(total_cond, l->d.conducteur_h);
             	printf("\033[0m");
             }
             
             else if (type == 2) { //passagers
-                printf("\033[94m Hommes passagers : %.2f %%\n", pourcentage(l->d.passager_h, total_pas));
+                printf("\033[94m Hommes passagers : %06.2f %%    |", pourcentage(l->d.passager_h, total_pas));
                 graphique(total_pas, l->d.passager_h);
             	printf("\033[0m");
             }
             
             else if (type == 3) { //piétons
-                printf("\033[94m Hommes piétons : %.2f %%\n", pourcentage(l->d.pieton_h, total_pie));
-                graphique(total_pie, l->d.pieton_h);
+                printf("\033[94m Hommes piétons : %06.2f %%      |", pourcentage(l->d.pieton_h, total_pie));
+                graphique(total_pie, l->d.pieton_h);              
             	printf("\033[0m");
             }
         }
@@ -258,25 +258,25 @@ void afficherListe(Liste* l, char choix, int genre, int type) {
         if (genre == 0 || genre == 2) {
             
             if (type == 0) {//sans filtre sur le genre
-                printf("\033[95m Femmes : %.2f %%\n", pourcentage(total_f, total));
+                printf("\033[95m Femmes : %06.2f %%              |", pourcentage(total_f, total));
                 graphique(total, total_f);
             	printf("\033[0m");
             }
             
             else if (type == 1) { //conducteurs
-                printf("\033[95m Femmes conductrices : %.2f %%\n", pourcentage(l->d.conducteur_f, total_cond));
+                printf("\033[95m Femmes conductrices : %06.2f %% |", pourcentage(l->d.conducteur_f, total_cond));
                 graphique(total_cond, l->d.conducteur_f);
             	printf("\033[0m");
             }
             
             else if (type == 2) { //passagers
-                printf("\033[95m Femmes passagères : %.2f %%\n", pourcentage(l->d.passager_f, total_pas));
+                printf("\033[95m Femmes passagères : %06.2f %%   |", pourcentage(l->d.passager_f, total_pas));
                 graphique(total_pas, l->d.passager_f);
             	printf("\033[0m");
             }
             
             else if (type == 3) { //piétons
-                printf("\033[95m Femmes piétonnes : %.2f %%\n", pourcentage(l->d.pieton_f, total_pie));
+                printf("\033[95m Femmes piétonnes : %06.2f %%    |", pourcentage(l->d.pieton_f, total_pie));
                 graphique(total_pie, l->d.pieton_f);
             	printf("\033[0m");
             }
@@ -285,25 +285,25 @@ void afficherListe(Liste* l, char choix, int genre, int type) {
         if (genre == 0 || genre == 3) {
             
             if (type == 0) { //sans filtre sur le genre
-                printf("\033[37m Autres : %.2f %%\n", pourcentage(total_a, total));
+                printf("\033[37m Autres : %06.2f %%              |", pourcentage(total_a, total));
                 graphique(total, total_a);
             	printf("\033[0m");
             }
             
             else if (type == 1) { //conducteurs
-                printf("\033[37m Autres conducteurs : %.2f %%\n", pourcentage(l->d.conducteur_a, total_cond));
+                printf("\033[37m Autres conducteurs : %06.2f %%  |", pourcentage(l->d.conducteur_a, total_cond));
                 graphique(total_cond, l->d.conducteur_a);
             	printf("\033[0m");
             }
             
             else if (type == 2) { //passagers
-                printf("\033[37m Autres passagers : %.2f %%\n", pourcentage(l->d.passager_a, total_pas));
+                printf("\033[37m Autres passagers : %06.2f %%    |", pourcentage(l->d.passager_a, total_pas));
                 graphique(total_pas, l->d.passager_a);
             	printf("\033[0m");
             }
             
             else if (type == 3) { //piétons
-                printf("\033[37m Autres piétons : %.2f %%\n", pourcentage(l->d.pieton_a, total_pie));
+                printf("\033[37m Autres piétons : %06.2f %%      |", pourcentage(l->d.pieton_a, total_pie));
                 graphique(total_pie, l->d.pieton_a);
             	printf("\033[0m");
             }
