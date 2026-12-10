@@ -1,11 +1,13 @@
 #include "Fonctions.h"
 
 void viderBuffer() {
+	/*Fonction qui permet de vider le buffer des scanfs*/
     int c;
 	while((c = getchar()) != '\n' && c != EOF);
 }
 
 int existe(FILE* f, int annee, int id) {
+	/*Fonction qui permet de vérifier si un couple année id existe dasn un fichier texte f*/
     int a, b; //annee, id
     while(fscanf(f, "%d %d", &a, &b) == 2) {
         if (a == annee && b == id)
@@ -15,6 +17,7 @@ int existe(FILE* f, int annee, int id) {
 }
 
 float pourcentage(float valeur, float total) {
+	/*Fonction qui permet de calculer un pourcentage*/
     if (total == 0)
         return 0;
     return (valeur / total) * 100;
