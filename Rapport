@@ -55,16 +55,25 @@ Adrien :
     Fichiers : 
         début de la documentation du projet (fichiers structures et modes)
         Réorganisation du fichier fonctions.h en partie comme pour la modulation des fichiers (création, insertion...)
+10/12
+    Fonctions : 
+        Fin de la documentation des fonctions de tous les fichiers + correction de certains cas limites et de bugs
+    Fichiers : 
+        Commencement de la création du ReadMe
+11/12
+    Fonctions : 
+        Fin de la correction des bugs et cas limites + vérification de la robustesse du programme
+    Fichiers : 
+        Modification du Makefile pour ne pas à avoir à déplacer les fichiers c et h après avoir extrait le zip
+        Finalisation du ReadMe
 
 Benjamin :
 - Création du fichier Fontion Commun (19/11)
 - Début de fichier FonctionTab (19/11)
 - J'ai terminé donc l'affichage, le menu, le tableau ... (20/11)
--J'ai aider Bersan a fair la partie AGE_DATA
--J'ai créer la fonction graphique
+- J'ai aider Bersan a faire la partie AGE_DATA (27/11)
+- J'ai créer la fonction graphique (4/12)
 
 Bersan : 
-- J'ai participé à la création de la partie AGE_DATA 
-- J'ai également aidé à vérifier le robustesse du code et si tous les éléments étaient présent 
-
-
+- J'ai participé à la création de la partie AGE_DATA (27/11)
+- J'ai également aidé à vérifier le robustesse du code et si tous les éléments étaient présent (10/12 - 11/12)
