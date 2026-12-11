@@ -14,6 +14,9 @@ Le projet comporte 3 modes :
 * Un compilateur C (`gcc`).
 * L'outil `make` (optionnel mais recommandé).
 
+### Préparation : 
+Télécharger le fichier zip puis l'extraire. Mettre le fichier de données dans le dossier *Equipe-MI2_F-Preing2-main*. **Pas besoin de déplacer les fichiers .c et .h de leur dossier.**
+
 ### Compilation
 Utilisez le **Makefile** fourni pour compiler le projet simplement :
 ```bash
@@ -23,8 +26,7 @@ ou
 ```bash
 make all
 ```
-### Pour lancer le jeu : 
-Télécharger le fichier zip puis l'extraire. Mettre le fichier de données dans le dossier *Equipe-MI2_F-Preing2-main*. **Pas besoin de déplacer les fichiers .c et .h de leur dossier.**
+Pour lancer le programme
 ```bash
 ./Crash_Tech_exe Mode de Lancement Fichier CSV
 ```
@@ -36,6 +38,10 @@ Nettoyer les fichiers objets :
 ```bash
 make clean
 ```
-Nettoyage total (Objets, Executable, Fichier texte) : 
+Nettoyage total (Objets, Executable) : 
 ```bash
 make fclean
+```
+Recompillage : 
+```bash
+make re
