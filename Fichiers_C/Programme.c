@@ -13,7 +13,7 @@ int main(int argc, char *argv[]) {
 	else if (strcmp(argv[1], "Données_Age") == 0) 
 		executer_age_data(argv[2]);
 	
-	else if (strcmp(argv[1], "Données_Crash") == 0) 
+	else if (strcmp(argv[1], "Données_Accident") == 0) 
 		executer_crash_data(argv[2]);
 		
 	else {
