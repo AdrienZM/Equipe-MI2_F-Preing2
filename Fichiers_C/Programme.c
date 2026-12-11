@@ -17,7 +17,7 @@ int main(int argc, char *argv[]) {
 		executer_crash_data(argv[2]);
 		
 	else {
-		printf("Erreur.Mauvaise saisie.\n");
+		printf("Erreur. Mauvaise saisie.\n");
 		return 1;
 	}
 	
