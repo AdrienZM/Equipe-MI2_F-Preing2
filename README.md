@@ -30,7 +30,7 @@ Pour lancer le programme
 ```bash
 ./Crash_Tech_exe Mode de Lancement Fichier CSV
 ```
-**Modes** : Données_Année | Données_Age | Données_Accident
+**Modes de Lancement** : Annee | Age | Accident
 
 **Autres commandes**
 
