@@ -187,7 +187,7 @@ int executer_crash_data(char *nom_fichier) {
     do {
     	do {
 			printf("Saisir l'année (2005 - 2024) et l'id de l'accident : ");
-			if (scanf("%d %d", &annee, &id) != 2) {
+			if (scanf("%d %d", &annee, &id) != 2 || (annee < 2005 || annee > 2024 || id < 0)) {
 				printf("\nErreur de saisie. Réessayer.\n");
 				viderBuffer();
 				annee = -1;
