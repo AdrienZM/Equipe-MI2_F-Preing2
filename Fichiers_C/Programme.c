@@ -7,13 +7,13 @@ int main(int argc, char *argv[]) {
         return 1;
     }
     
-    else if (strcmp(argv[1], "Données_Année") == 0) 
+    else if (strcmp(argv[1], "Annee") == 0) 
 		executer_annee_data(argv[2]);
 
-	else if (strcmp(argv[1], "Données_Age") == 0) 
+	else if (strcmp(argv[1], "Age") == 0) 
 		executer_age_data(argv[2]);
 	
-	else if (strcmp(argv[1], "Données_Accident") == 0) 
+	else if (strcmp(argv[1], "Accident") == 0) 
 		executer_crash_data(argv[2]);
 		
 	else {
