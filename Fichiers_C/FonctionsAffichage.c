@@ -78,7 +78,7 @@ int choixAnnee() {
 
 void afficheTabStats(int tab[20][5], int an) {
 	/*Fonction qui permet d'afficher les statistiques des accidents d'une année*/
-	printf("\n En %d, il y a eu %d accident(s), qui ont tué %d personne(s), %d ont été blessé gravement, %d légerment, et %d sont indemne.\n\n", 
+	printf("\n En %d, il y a eu %d accident(s) ; %d personne(s) sont mortes, %d ont été blessées gravement, %d ont été blessées légerement, et %d personnes sont indemnes.\n\n", 
 		an+2005, tab[an][0], tab[an][2],tab[an][3], tab[an][4], tab[an][1]);
 }
 
