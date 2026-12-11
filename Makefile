@@ -1,10 +1,13 @@
 TARGET = Crash_Tech_exe
 
 CC = gcc
-CFLAGS = -Wall -Wextra -g -MMD -MP
+CFLAGS = -Wall -Wextra -g -MMD -MP -I Fichiers_h
 LDFLAGS = -lm
 
-SRCS = Programme.c FonctionsCreation.c FonctionsInsertion.c FonctionsLiberer.c FonctionsModes.c FonctionsAffichage.c FonctionsDivers.c
+SRC_DIR = Fichiers_C
+INC_DIR = Fichiers_h
+
+SRCS = $(wildcard $(SRC_DIR)/*.c)
 
 OBJS = $(SRCS:.c=.o)
 DEPS = $(OBJS:.o=.d)
