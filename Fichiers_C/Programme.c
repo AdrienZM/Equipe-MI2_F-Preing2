@@ -7,7 +7,7 @@ int main(int argc, char *argv[]) {
         return 1;
     }
     
-    else if (strcmp(argv[1], "Données_Années") == 0) 
+    else if (strcmp(argv[1], "Données_Année") == 0) 
 		executer_annee_data(argv[2]);
 
 	else if (strcmp(argv[1], "Données_Age") == 0) 
