@@ -15,7 +15,7 @@ Le projet comporte 3 modes :
 * L'outil `make` (optionnel mais recommandé).
 
 ### Préparation : 
-Télécharger le fichier zip puis l'extraire. Mettre le fichier de données dans le dossier *Equipe-MI2_F-Preing2-main*. **Pas besoin de déplacer les fichiers .c et .h de leur dossier.**
+Télécharger le fichier zip puis l'extraire. **Pas besoin de déplacer les fichiers .c et .h de leur dossier.**
 
 ### Compilation
 Utilisez le **Makefile** fourni pour compiler le projet simplement :
