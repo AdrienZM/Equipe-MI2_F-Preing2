@@ -23,7 +23,8 @@ ou
 ```bash
 make all
 ```
-Pour lancer le jeu : 
+### Pour lancer le jeu : 
+Télécharger le fichier zip puis l'extraire. Mettre le fichier de données dans le dossier *Equipe-MI2_F-Preing2-main*. **Pas besoin de déplacer les fichiers .c et .h de leur dossier.**
 ```bash
 ./Crash_Tech_exe Mode de Lancement Fichier CSV
 ```
